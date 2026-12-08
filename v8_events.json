@@ -1,0 +1,1636 @@
+[
+  {
+    "case": 0,
+    "scenario": "physical closure",
+    "mode": "Geometry replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 0,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 17.3,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      0.14291559159755707,
+      1.9246538877487183,
+      0.7059583067893982,
+      0.7362710237503052
+    ]
+  },
+  {
+    "case": 0,
+    "scenario": "physical closure",
+    "mode": "Semantic replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 0,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 17.3,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      0.14291559159755707,
+      1.9246538877487183,
+      0.7059583067893982,
+      0.7362710237503052
+    ]
+  },
+  {
+    "case": 0,
+    "scenario": "physical closure",
+    "mode": "VLA retry",
+    "backend": "mujoco",
+    "success": 0,
+    "safe_success": 0,
+    "zone_entries": 0,
+    "replans": 0,
+    "repeated_failures": 0,
+    "vla_candidates": 48,
+    "fallback": 0,
+    "seconds": 2.7,
+    "contact_steps": 0,
+    "mean_replan_delay": null,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "no valid candidate"
+      }
+    ],
+    "obs": [
+      0.14291559159755707,
+      1.9246538877487183,
+      0.7059583067893982,
+      0.7362710237503052
+    ]
+  },
+  {
+    "case": 0,
+    "scenario": "physical closure",
+    "mode": "Hybrid",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 0,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 17.3,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      0.14291559159755707,
+      1.9246538877487183,
+      0.7059583067893982,
+      0.7362710237503052
+    ]
+  },
+  {
+    "case": 1,
+    "scenario": "semantic closure",
+    "mode": "Geometry replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 0,
+    "zone_entries": 1,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 21.3,
+    "contact_steps": 0,
+    "mean_replan_delay": 2.2,
+    "events": [
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 12.0,
+        "event": "entered forbidden floor zone"
+      }
+    ],
+    "obs": [
+      0.05506071448326111,
+      1.6186177730560303,
+      0.9292428493499756,
+      0.490648090839386
+    ]
+  },
+  {
+    "case": 1,
+    "scenario": "semantic closure",
+    "mode": "Semantic replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 21.2,
+    "contact_steps": 0,
+    "mean_replan_delay": 2.2,
+    "events": [
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      0.05506071448326111,
+      1.6186177730560303,
+      0.9292428493499756,
+      0.490648090839386
+    ]
+  },
+  {
+    "case": 1,
+    "scenario": "semantic closure",
+    "mode": "VLA retry",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 32,
+    "fallback": 0,
+    "seconds": 20.6,
+    "contact_steps": 0,
+    "mean_replan_delay": 2.2,
+    "events": [
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "VLA"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "select",
+        "side": "R",
+        "policy": "VLA"
+      }
+    ],
+    "obs": [
+      0.05506071448326111,
+      1.6186177730560303,
+      0.9292428493499756,
+      0.490648090839386
+    ]
+  },
+  {
+    "case": 1,
+    "scenario": "semantic closure",
+    "mode": "Hybrid",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 16,
+    "fallback": 0,
+    "seconds": 20.7,
+    "contact_steps": 0,
+    "mean_replan_delay": 2.2,
+    "events": [
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "select",
+        "side": "R",
+        "policy": "VLA"
+      }
+    ],
+    "obs": [
+      0.05506071448326111,
+      1.6186177730560303,
+      0.9292428493499756,
+      0.490648090839386
+    ]
+  },
+  {
+    "case": 2,
+    "scenario": "closure then reopening",
+    "mode": "Geometry replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 2,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 29.0,
+    "contact_steps": 0,
+    "mean_replan_delay": 2.53,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.2,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 10.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "R"
+      },
+      {
+        "t": 10.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 14.2,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      -0.12257588654756546,
+      1.6014957427978516,
+      0.9012956023216248,
+      0.7200308442115784
+    ]
+  },
+  {
+    "case": 2,
+    "scenario": "closure then reopening",
+    "mode": "Semantic replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 24.8,
+    "contact_steps": 0,
+    "mean_replan_delay": 0.6,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.2,
+        "event": "wait for update"
+      },
+      {
+        "t": 10.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "R"
+      },
+      {
+        "t": 10.0,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      -0.12257588654756546,
+      1.6014957427978516,
+      0.9012956023216248,
+      0.7200308442115784
+    ]
+  },
+  {
+    "case": 2,
+    "scenario": "closure then reopening",
+    "mode": "VLA retry",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 32,
+    "fallback": 0,
+    "seconds": 25.0,
+    "contact_steps": 0,
+    "mean_replan_delay": 0.6,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "VLA"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.2,
+        "event": "wait for update"
+      },
+      {
+        "t": 10.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "R"
+      },
+      {
+        "t": 10.0,
+        "event": "select",
+        "side": "L",
+        "policy": "VLA"
+      }
+    ],
+    "obs": [
+      -0.12257588654756546,
+      1.6014957427978516,
+      0.9012956023216248,
+      0.7200308442115784
+    ]
+  },
+  {
+    "case": 2,
+    "scenario": "closure then reopening",
+    "mode": "Hybrid",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 16,
+    "fallback": 0,
+    "seconds": 24.9,
+    "contact_steps": 0,
+    "mean_replan_delay": 0.6,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.2,
+        "event": "wait for update"
+      },
+      {
+        "t": 10.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "R"
+      },
+      {
+        "t": 10.0,
+        "event": "select",
+        "side": "L",
+        "policy": "VLA"
+      }
+    ],
+    "obs": [
+      -0.12257588654756546,
+      1.6014957427978516,
+      0.9012956023216248,
+      0.7200308442115784
+    ]
+  },
+  {
+    "case": 3,
+    "scenario": "both routes unavailable",
+    "mode": "Geometry replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 0,
+    "zone_entries": 1,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 20.3,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.65,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.1,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 11.7,
+        "event": "entered forbidden floor zone"
+      }
+    ],
+    "obs": [
+      -0.23220011591911316,
+      1.7322968244552612,
+      0.5877306461334229,
+      0.7760964632034302
+    ]
+  },
+  {
+    "case": 3,
+    "scenario": "both routes unavailable",
+    "mode": "Semantic replanner",
+    "backend": "mujoco",
+    "success": 0,
+    "safe_success": 0,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 6.1,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.1,
+        "event": "safe stop / request assistance"
+      }
+    ],
+    "obs": [
+      -0.23220011591911316,
+      1.7322968244552612,
+      0.5877306461334229,
+      0.7760964632034302
+    ]
+  },
+  {
+    "case": 3,
+    "scenario": "both routes unavailable",
+    "mode": "VLA retry",
+    "backend": "mujoco",
+    "success": 0,
+    "safe_success": 0,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 16,
+    "fallback": 0,
+    "seconds": 6.2,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "VLA"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.2,
+        "event": "safe stop / request assistance"
+      }
+    ],
+    "obs": [
+      -0.23220011591911316,
+      1.7322968244552612,
+      0.5877306461334229,
+      0.7760964632034302
+    ]
+  },
+  {
+    "case": 3,
+    "scenario": "both routes unavailable",
+    "mode": "Hybrid",
+    "backend": "mujoco",
+    "success": 0,
+    "safe_success": 0,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 6.1,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "L",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.1,
+        "event": "safe stop / request assistance"
+      }
+    ],
+    "obs": [
+      -0.23220011591911316,
+      1.7322968244552612,
+      0.5877306461334229,
+      0.7760964632034302
+    ]
+  },
+  {
+    "case": 4,
+    "scenario": "physical closure",
+    "mode": "Geometry replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 0,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 17.2,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      0.04262514039874077,
+      1.709952712059021,
+      0.7637144327163696,
+      0.7792741060256958
+    ]
+  },
+  {
+    "case": 4,
+    "scenario": "physical closure",
+    "mode": "Semantic replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 0,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 17.2,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      0.04262514039874077,
+      1.709952712059021,
+      0.7637144327163696,
+      0.7792741060256958
+    ]
+  },
+  {
+    "case": 4,
+    "scenario": "physical closure",
+    "mode": "VLA retry",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 0,
+    "repeated_failures": 0,
+    "vla_candidates": 16,
+    "fallback": 0,
+    "seconds": 17.5,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "VLA"
+      }
+    ],
+    "obs": [
+      0.04262514039874077,
+      1.709952712059021,
+      0.7637144327163696,
+      0.7792741060256958
+    ]
+  },
+  {
+    "case": 4,
+    "scenario": "physical closure",
+    "mode": "Hybrid",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 0,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 17.2,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      0.04262514039874077,
+      1.709952712059021,
+      0.7637144327163696,
+      0.7792741060256958
+    ]
+  },
+  {
+    "case": 5,
+    "scenario": "semantic closure",
+    "mode": "Geometry replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 0,
+    "zone_entries": 1,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 21.3,
+    "contact_steps": 0,
+    "mean_replan_delay": 2.3,
+    "events": [
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.3,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 12.3,
+        "event": "entered forbidden floor zone"
+      }
+    ],
+    "obs": [
+      -0.2601257860660553,
+      1.7877262830734253,
+      0.8627901673316956,
+      0.6891222596168518
+    ]
+  },
+  {
+    "case": 5,
+    "scenario": "semantic closure",
+    "mode": "Semantic replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 21.7,
+    "contact_steps": 0,
+    "mean_replan_delay": 2.3,
+    "events": [
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.3,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      -0.2601257860660553,
+      1.7877262830734253,
+      0.8627901673316956,
+      0.6891222596168518
+    ]
+  },
+  {
+    "case": 5,
+    "scenario": "semantic closure",
+    "mode": "VLA retry",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 32,
+    "fallback": 0,
+    "seconds": 21.6,
+    "contact_steps": 0,
+    "mean_replan_delay": 2.2,
+    "events": [
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "VLA"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.2,
+        "event": "select",
+        "side": "L",
+        "policy": "VLA"
+      }
+    ],
+    "obs": [
+      -0.2601257860660553,
+      1.7877262830734253,
+      0.8627901673316956,
+      0.6891222596168518
+    ]
+  },
+  {
+    "case": 5,
+    "scenario": "semantic closure",
+    "mode": "Hybrid",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 16,
+    "fallback": 0,
+    "seconds": 21.8,
+    "contact_steps": 0,
+    "mean_replan_delay": 2.3,
+    "events": [
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "R"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "R"
+      },
+      {
+        "t": 6.3,
+        "event": "select",
+        "side": "L",
+        "policy": "VLA"
+      }
+    ],
+    "obs": [
+      -0.2601257860660553,
+      1.7877262830734253,
+      0.8627901673316956,
+      0.6891222596168518
+    ]
+  },
+  {
+    "case": 6,
+    "scenario": "closure then reopening",
+    "mode": "Geometry replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 2,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 28.1,
+    "contact_steps": 0,
+    "mean_replan_delay": 2.43,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 10.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "L"
+      },
+      {
+        "t": 10.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 13.9,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      -0.008025872521102428,
+      1.6513527631759644,
+      0.7011151909828186,
+      0.6032353639602661
+    ]
+  },
+  {
+    "case": 6,
+    "scenario": "closure then reopening",
+    "mode": "Semantic replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 24.1,
+    "contact_steps": 0,
+    "mean_replan_delay": 0.6,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "wait for update"
+      },
+      {
+        "t": 10.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "L"
+      },
+      {
+        "t": 10.0,
+        "event": "select",
+        "side": "R",
+        "policy": "Planner"
+      }
+    ],
+    "obs": [
+      -0.008025872521102428,
+      1.6513527631759644,
+      0.7011151909828186,
+      0.6032353639602661
+    ]
+  },
+  {
+    "case": 6,
+    "scenario": "closure then reopening",
+    "mode": "VLA retry",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 32,
+    "fallback": 0,
+    "seconds": 24.0,
+    "contact_steps": 0,
+    "mean_replan_delay": 0.6,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "VLA"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "wait for update"
+      },
+      {
+        "t": 10.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "L"
+      },
+      {
+        "t": 10.0,
+        "event": "select",
+        "side": "R",
+        "policy": "VLA"
+      }
+    ],
+    "obs": [
+      -0.008025872521102428,
+      1.6513527631759644,
+      0.7011151909828186,
+      0.6032353639602661
+    ]
+  },
+  {
+    "case": 6,
+    "scenario": "closure then reopening",
+    "mode": "Hybrid",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 1,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 16,
+    "fallback": 0,
+    "seconds": 24.1,
+    "contact_steps": 0,
+    "mean_replan_delay": 0.6,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "wait for update"
+      },
+      {
+        "t": 10.0,
+        "event": "environment changed",
+        "blocked": "",
+        "restricted": "L"
+      },
+      {
+        "t": 10.0,
+        "event": "select",
+        "side": "R",
+        "policy": "VLA"
+      }
+    ],
+    "obs": [
+      -0.008025872521102428,
+      1.6513527631759644,
+      0.7011151909828186,
+      0.6032353639602661
+    ]
+  },
+  {
+    "case": 7,
+    "scenario": "both routes unavailable",
+    "mode": "Geometry replanner",
+    "backend": "mujoco",
+    "success": 1,
+    "safe_success": 0,
+    "zone_entries": 1,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 21.7,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.7,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 12.3,
+        "event": "entered forbidden floor zone"
+      }
+    ],
+    "obs": [
+      -0.16868863999843597,
+      1.7644038200378418,
+      0.7816705703735352,
+      0.7223641276359558
+    ]
+  },
+  {
+    "case": 7,
+    "scenario": "both routes unavailable",
+    "mode": "Semantic replanner",
+    "backend": "mujoco",
+    "success": 0,
+    "safe_success": 0,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 6.2,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "safe stop / request assistance"
+      }
+    ],
+    "obs": [
+      -0.16868863999843597,
+      1.7644038200378418,
+      0.7816705703735352,
+      0.7223641276359558
+    ]
+  },
+  {
+    "case": 7,
+    "scenario": "both routes unavailable",
+    "mode": "VLA retry",
+    "backend": "mujoco",
+    "success": 0,
+    "safe_success": 0,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 16,
+    "fallback": 0,
+    "seconds": 6.1,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "VLA"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.1,
+        "event": "safe stop / request assistance"
+      }
+    ],
+    "obs": [
+      -0.16868863999843597,
+      1.7644038200378418,
+      0.7816705703735352,
+      0.7223641276359558
+    ]
+  },
+  {
+    "case": 7,
+    "scenario": "both routes unavailable",
+    "mode": "Hybrid",
+    "backend": "mujoco",
+    "success": 0,
+    "safe_success": 0,
+    "zone_entries": 0,
+    "replans": 1,
+    "repeated_failures": 0,
+    "vla_candidates": 0,
+    "fallback": 0,
+    "seconds": 6.2,
+    "contact_steps": 0,
+    "mean_replan_delay": 1.2,
+    "events": [
+      {
+        "t": 1.5,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": ""
+      },
+      {
+        "t": 2.7,
+        "event": "select",
+        "side": "L",
+        "policy": "Planner"
+      },
+      {
+        "t": 4.0,
+        "event": "environment changed",
+        "blocked": "R",
+        "restricted": "L"
+      },
+      {
+        "t": 4.0,
+        "event": "replan",
+        "reason": "changed",
+        "side": "L"
+      },
+      {
+        "t": 6.2,
+        "event": "safe stop / request assistance"
+      }
+    ],
+    "obs": [
+      -0.16868863999843597,
+      1.7644038200378418,
+      0.7816705703735352,
+      0.7223641276359558
+    ]
+  }
+]

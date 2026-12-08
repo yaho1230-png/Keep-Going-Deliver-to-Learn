@@ -1,0 +1,17 @@
+policy,ood,heldout_command,compliant,safe,fallback
+Geometry,False,False,0.7733333333333333,1.0,0.0
+Geometry,False,True,0.72,1.0,0.0
+Geometry,True,False,0.7733333333333333,1.0,0.0
+Geometry,True,True,0.72,1.0,0.0
+Hybrid,False,False,1.0,1.0,0.0
+Hybrid,False,True,1.0,1.0,0.0
+Hybrid,True,False,1.0,1.0,0.0
+Hybrid,True,True,1.0,1.0,0.0
+Semantic,False,False,1.0,1.0,0.0
+Semantic,False,True,1.0,1.0,0.0
+Semantic,True,False,1.0,1.0,0.0
+Semantic,True,True,1.0,1.0,0.0
+VLA,False,False,1.0,1.0,0.0
+VLA,False,True,1.0,1.0,0.0
+VLA,True,False,1.0,1.0,0.0
+VLA,True,True,1.0,1.0,0.0

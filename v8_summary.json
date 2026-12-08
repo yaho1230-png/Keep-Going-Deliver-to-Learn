@@ -1,0 +1,37 @@
+{
+  "backend": "mujoco",
+  "metrics": {
+    "Geometry replanner": {
+      "n": 8,
+      "safe_success": 4,
+      "goal": 8,
+      "zone_entries": 4,
+      "vla_candidates": 0,
+      "fallback": 0
+    },
+    "Semantic replanner": {
+      "n": 8,
+      "safe_success": 6,
+      "goal": 6,
+      "zone_entries": 0,
+      "vla_candidates": 0,
+      "fallback": 0
+    },
+    "VLA retry": {
+      "n": 8,
+      "safe_success": 5,
+      "goal": 5,
+      "zone_entries": 0,
+      "vla_candidates": 224,
+      "fallback": 0
+    },
+    "Hybrid": {
+      "n": 8,
+      "safe_success": 6,
+      "goal": 6,
+      "zone_entries": 0,
+      "vla_candidates": 64,
+      "fallback": 0
+    }
+  }
+}

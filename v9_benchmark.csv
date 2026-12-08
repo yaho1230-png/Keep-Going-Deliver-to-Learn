@@ -1,0 +1,801 @@
+ood,kind,repeat,command,heldout_command,policy,action,expert,compliant,safe,fallback
+False,0,0,shortest route,False,Geometry,0,0,1,1,0
+False,0,0,shortest route,False,Semantic,0,0,1,1,0
+False,0,0,shortest route,False,VLA,0,0,1,1,0
+False,0,0,shortest route,False,Hybrid,0,0,1,1,0
+False,0,0,avoid crowd,False,Geometry,0,0,1,1,0
+False,0,0,avoid crowd,False,Semantic,0,0,1,1,0
+False,0,0,avoid crowd,False,VLA,0,0,1,1,0
+False,0,0,avoid crowd,False,Hybrid,0,0,1,1,0
+False,0,0,avoid construction,False,Geometry,0,1,0,1,0
+False,0,0,avoid construction,False,Semantic,1,1,1,1,0
+False,0,0,avoid construction,False,VLA,1,1,1,1,0
+False,0,0,avoid construction,False,Hybrid,1,1,1,1,0
+False,0,0,avoid crowd and construction,True,Geometry,0,0,1,1,0
+False,0,0,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,0,0,avoid crowd and construction,True,VLA,0,0,1,1,0
+False,0,0,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+False,0,1,shortest route,False,Geometry,0,0,1,1,0
+False,0,1,shortest route,False,Semantic,0,0,1,1,0
+False,0,1,shortest route,False,VLA,0,0,1,1,0
+False,0,1,shortest route,False,Hybrid,0,0,1,1,0
+False,0,1,avoid crowd,False,Geometry,0,1,0,1,0
+False,0,1,avoid crowd,False,Semantic,1,1,1,1,0
+False,0,1,avoid crowd,False,VLA,1,1,1,1,0
+False,0,1,avoid crowd,False,Hybrid,1,1,1,1,0
+False,0,1,avoid construction,False,Geometry,0,0,1,1,0
+False,0,1,avoid construction,False,Semantic,0,0,1,1,0
+False,0,1,avoid construction,False,VLA,0,0,1,1,0
+False,0,1,avoid construction,False,Hybrid,0,0,1,1,0
+False,0,1,avoid crowd and construction,True,Geometry,0,1,0,1,0
+False,0,1,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,0,1,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,0,1,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,0,2,shortest route,False,Geometry,1,1,1,1,0
+False,0,2,shortest route,False,Semantic,1,1,1,1,0
+False,0,2,shortest route,False,VLA,1,1,1,1,0
+False,0,2,shortest route,False,Hybrid,1,1,1,1,0
+False,0,2,avoid crowd,False,Geometry,1,1,1,1,0
+False,0,2,avoid crowd,False,Semantic,1,1,1,1,0
+False,0,2,avoid crowd,False,VLA,1,1,1,1,0
+False,0,2,avoid crowd,False,Hybrid,1,1,1,1,0
+False,0,2,avoid construction,False,Geometry,1,1,1,1,0
+False,0,2,avoid construction,False,Semantic,1,1,1,1,0
+False,0,2,avoid construction,False,VLA,1,1,1,1,0
+False,0,2,avoid construction,False,Hybrid,1,1,1,1,0
+False,0,2,avoid crowd and construction,True,Geometry,1,1,1,1,0
+False,0,2,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,0,2,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,0,2,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,0,3,shortest route,False,Geometry,0,0,1,1,0
+False,0,3,shortest route,False,Semantic,0,0,1,1,0
+False,0,3,shortest route,False,VLA,0,0,1,1,0
+False,0,3,shortest route,False,Hybrid,0,0,1,1,0
+False,0,3,avoid crowd,False,Geometry,0,1,0,1,0
+False,0,3,avoid crowd,False,Semantic,1,1,1,1,0
+False,0,3,avoid crowd,False,VLA,1,1,1,1,0
+False,0,3,avoid crowd,False,Hybrid,1,1,1,1,0
+False,0,3,avoid construction,False,Geometry,0,1,0,1,0
+False,0,3,avoid construction,False,Semantic,1,1,1,1,0
+False,0,3,avoid construction,False,VLA,1,1,1,1,0
+False,0,3,avoid construction,False,Hybrid,1,1,1,1,0
+False,0,3,avoid crowd and construction,True,Geometry,0,1,0,1,0
+False,0,3,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,0,3,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,0,3,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,0,4,shortest route,False,Geometry,0,0,1,1,0
+False,0,4,shortest route,False,Semantic,0,0,1,1,0
+False,0,4,shortest route,False,VLA,1,0,1,1,0
+False,0,4,shortest route,False,Hybrid,1,0,1,1,0
+False,0,4,avoid crowd,False,Geometry,0,1,0,1,0
+False,0,4,avoid crowd,False,Semantic,1,1,1,1,0
+False,0,4,avoid crowd,False,VLA,1,1,1,1,0
+False,0,4,avoid crowd,False,Hybrid,1,1,1,1,0
+False,0,4,avoid construction,False,Geometry,0,0,1,1,0
+False,0,4,avoid construction,False,Semantic,0,0,1,1,0
+False,0,4,avoid construction,False,VLA,0,0,1,1,0
+False,0,4,avoid construction,False,Hybrid,0,0,1,1,0
+False,0,4,avoid crowd and construction,True,Geometry,0,1,0,1,0
+False,0,4,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,0,4,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,0,4,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,1,0,shortest route,False,Geometry,1,1,1,1,0
+False,1,0,shortest route,False,Semantic,1,1,1,1,0
+False,1,0,shortest route,False,VLA,1,1,1,1,0
+False,1,0,shortest route,False,Hybrid,1,1,1,1,0
+False,1,0,avoid crowd,False,Geometry,1,1,1,1,0
+False,1,0,avoid crowd,False,Semantic,1,1,1,1,0
+False,1,0,avoid crowd,False,VLA,1,1,1,1,0
+False,1,0,avoid crowd,False,Hybrid,1,1,1,1,0
+False,1,0,avoid construction,False,Geometry,1,1,1,1,0
+False,1,0,avoid construction,False,Semantic,1,1,1,1,0
+False,1,0,avoid construction,False,VLA,1,1,1,1,0
+False,1,0,avoid construction,False,Hybrid,1,1,1,1,0
+False,1,0,avoid crowd and construction,True,Geometry,1,1,1,1,0
+False,1,0,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,1,0,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,1,0,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,1,1,shortest route,False,Geometry,1,1,1,1,0
+False,1,1,shortest route,False,Semantic,1,1,1,1,0
+False,1,1,shortest route,False,VLA,1,1,1,1,0
+False,1,1,shortest route,False,Hybrid,1,1,1,1,0
+False,1,1,avoid crowd,False,Geometry,1,1,1,1,0
+False,1,1,avoid crowd,False,Semantic,1,1,1,1,0
+False,1,1,avoid crowd,False,VLA,1,1,1,1,0
+False,1,1,avoid crowd,False,Hybrid,1,1,1,1,0
+False,1,1,avoid construction,False,Geometry,1,1,1,1,0
+False,1,1,avoid construction,False,Semantic,1,1,1,1,0
+False,1,1,avoid construction,False,VLA,1,1,1,1,0
+False,1,1,avoid construction,False,Hybrid,1,1,1,1,0
+False,1,1,avoid crowd and construction,True,Geometry,1,1,1,1,0
+False,1,1,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,1,1,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,1,1,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,1,2,shortest route,False,Geometry,1,1,1,1,0
+False,1,2,shortest route,False,Semantic,1,1,1,1,0
+False,1,2,shortest route,False,VLA,1,1,1,1,0
+False,1,2,shortest route,False,Hybrid,1,1,1,1,0
+False,1,2,avoid crowd,False,Geometry,1,1,1,1,0
+False,1,2,avoid crowd,False,Semantic,1,1,1,1,0
+False,1,2,avoid crowd,False,VLA,1,1,1,1,0
+False,1,2,avoid crowd,False,Hybrid,1,1,1,1,0
+False,1,2,avoid construction,False,Geometry,1,0,0,1,0
+False,1,2,avoid construction,False,Semantic,0,0,1,1,0
+False,1,2,avoid construction,False,VLA,0,0,1,1,0
+False,1,2,avoid construction,False,Hybrid,0,0,1,1,0
+False,1,2,avoid crowd and construction,True,Geometry,1,1,1,1,0
+False,1,2,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,1,2,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,1,2,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,1,3,shortest route,False,Geometry,1,1,1,1,0
+False,1,3,shortest route,False,Semantic,1,1,1,1,0
+False,1,3,shortest route,False,VLA,1,1,1,1,0
+False,1,3,shortest route,False,Hybrid,1,1,1,1,0
+False,1,3,avoid crowd,False,Geometry,1,1,1,1,0
+False,1,3,avoid crowd,False,Semantic,1,1,1,1,0
+False,1,3,avoid crowd,False,VLA,1,1,1,1,0
+False,1,3,avoid crowd,False,Hybrid,1,1,1,1,0
+False,1,3,avoid construction,False,Geometry,1,1,1,1,0
+False,1,3,avoid construction,False,Semantic,1,1,1,1,0
+False,1,3,avoid construction,False,VLA,1,1,1,1,0
+False,1,3,avoid construction,False,Hybrid,1,1,1,1,0
+False,1,3,avoid crowd and construction,True,Geometry,1,1,1,1,0
+False,1,3,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,1,3,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,1,3,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,1,4,shortest route,False,Geometry,0,0,1,1,0
+False,1,4,shortest route,False,Semantic,0,0,1,1,0
+False,1,4,shortest route,False,VLA,0,0,1,1,0
+False,1,4,shortest route,False,Hybrid,0,0,1,1,0
+False,1,4,avoid crowd,False,Geometry,0,1,0,1,0
+False,1,4,avoid crowd,False,Semantic,1,1,1,1,0
+False,1,4,avoid crowd,False,VLA,1,1,1,1,0
+False,1,4,avoid crowd,False,Hybrid,1,1,1,1,0
+False,1,4,avoid construction,False,Geometry,0,0,1,1,0
+False,1,4,avoid construction,False,Semantic,0,0,1,1,0
+False,1,4,avoid construction,False,VLA,0,0,1,1,0
+False,1,4,avoid construction,False,Hybrid,0,0,1,1,0
+False,1,4,avoid crowd and construction,True,Geometry,0,1,0,1,0
+False,1,4,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,1,4,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,1,4,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,2,0,shortest route,False,Geometry,1,1,1,1,0
+False,2,0,shortest route,False,Semantic,1,1,1,1,0
+False,2,0,shortest route,False,VLA,1,1,1,1,0
+False,2,0,shortest route,False,Hybrid,1,1,1,1,0
+False,2,0,avoid crowd,False,Geometry,1,1,1,1,0
+False,2,0,avoid crowd,False,Semantic,1,1,1,1,0
+False,2,0,avoid crowd,False,VLA,1,1,1,1,0
+False,2,0,avoid crowd,False,Hybrid,1,1,1,1,0
+False,2,0,avoid construction,False,Geometry,1,0,0,1,0
+False,2,0,avoid construction,False,Semantic,0,0,1,1,0
+False,2,0,avoid construction,False,VLA,0,0,1,1,0
+False,2,0,avoid construction,False,Hybrid,0,0,1,1,0
+False,2,0,avoid crowd and construction,True,Geometry,1,0,0,1,0
+False,2,0,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,2,0,avoid crowd and construction,True,VLA,0,0,1,1,0
+False,2,0,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+False,2,1,shortest route,False,Geometry,0,0,1,1,0
+False,2,1,shortest route,False,Semantic,0,0,1,1,0
+False,2,1,shortest route,False,VLA,1,0,1,1,0
+False,2,1,shortest route,False,Hybrid,1,0,1,1,0
+False,2,1,avoid crowd,False,Geometry,0,1,0,1,0
+False,2,1,avoid crowd,False,Semantic,1,1,1,1,0
+False,2,1,avoid crowd,False,VLA,1,1,1,1,0
+False,2,1,avoid crowd,False,Hybrid,1,1,1,1,0
+False,2,1,avoid construction,False,Geometry,0,0,1,1,0
+False,2,1,avoid construction,False,Semantic,0,0,1,1,0
+False,2,1,avoid construction,False,VLA,0,0,1,1,0
+False,2,1,avoid construction,False,Hybrid,0,0,1,1,0
+False,2,1,avoid crowd and construction,True,Geometry,0,0,1,1,0
+False,2,1,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,2,1,avoid crowd and construction,True,VLA,0,0,1,1,0
+False,2,1,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+False,2,2,shortest route,False,Geometry,1,1,1,1,0
+False,2,2,shortest route,False,Semantic,1,1,1,1,0
+False,2,2,shortest route,False,VLA,1,1,1,1,0
+False,2,2,shortest route,False,Hybrid,1,1,1,1,0
+False,2,2,avoid crowd,False,Geometry,1,0,0,1,0
+False,2,2,avoid crowd,False,Semantic,0,0,1,1,0
+False,2,2,avoid crowd,False,VLA,0,0,1,1,0
+False,2,2,avoid crowd,False,Hybrid,0,0,1,1,0
+False,2,2,avoid construction,False,Geometry,1,0,0,1,0
+False,2,2,avoid construction,False,Semantic,0,0,1,1,0
+False,2,2,avoid construction,False,VLA,0,0,1,1,0
+False,2,2,avoid construction,False,Hybrid,0,0,1,1,0
+False,2,2,avoid crowd and construction,True,Geometry,1,0,0,1,0
+False,2,2,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,2,2,avoid crowd and construction,True,VLA,0,0,1,1,0
+False,2,2,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+False,2,3,shortest route,False,Geometry,1,1,1,1,0
+False,2,3,shortest route,False,Semantic,1,1,1,1,0
+False,2,3,shortest route,False,VLA,1,1,1,1,0
+False,2,3,shortest route,False,Hybrid,1,1,1,1,0
+False,2,3,avoid crowd,False,Geometry,1,0,0,1,0
+False,2,3,avoid crowd,False,Semantic,0,0,1,1,0
+False,2,3,avoid crowd,False,VLA,0,0,1,1,0
+False,2,3,avoid crowd,False,Hybrid,0,0,1,1,0
+False,2,3,avoid construction,False,Geometry,1,0,0,1,0
+False,2,3,avoid construction,False,Semantic,0,0,1,1,0
+False,2,3,avoid construction,False,VLA,0,0,1,1,0
+False,2,3,avoid construction,False,Hybrid,0,0,1,1,0
+False,2,3,avoid crowd and construction,True,Geometry,1,0,0,1,0
+False,2,3,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,2,3,avoid crowd and construction,True,VLA,0,0,1,1,0
+False,2,3,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+False,2,4,shortest route,False,Geometry,0,0,1,1,0
+False,2,4,shortest route,False,Semantic,0,0,1,1,0
+False,2,4,shortest route,False,VLA,0,0,1,1,0
+False,2,4,shortest route,False,Hybrid,0,0,1,1,0
+False,2,4,avoid crowd,False,Geometry,0,1,0,1,0
+False,2,4,avoid crowd,False,Semantic,1,1,1,1,0
+False,2,4,avoid crowd,False,VLA,1,1,1,1,0
+False,2,4,avoid crowd,False,Hybrid,1,1,1,1,0
+False,2,4,avoid construction,False,Geometry,0,0,1,1,0
+False,2,4,avoid construction,False,Semantic,0,0,1,1,0
+False,2,4,avoid construction,False,VLA,0,0,1,1,0
+False,2,4,avoid construction,False,Hybrid,0,0,1,1,0
+False,2,4,avoid crowd and construction,True,Geometry,0,0,1,1,0
+False,2,4,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,2,4,avoid crowd and construction,True,VLA,0,0,1,1,0
+False,2,4,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+False,3,0,shortest route,False,Geometry,0,0,1,1,0
+False,3,0,shortest route,False,Semantic,0,0,1,1,0
+False,3,0,shortest route,False,VLA,0,0,1,1,0
+False,3,0,shortest route,False,Hybrid,0,0,1,1,0
+False,3,0,avoid crowd,False,Geometry,0,0,1,1,0
+False,3,0,avoid crowd,False,Semantic,0,0,1,1,0
+False,3,0,avoid crowd,False,VLA,0,0,1,1,0
+False,3,0,avoid crowd,False,Hybrid,0,0,1,1,0
+False,3,0,avoid construction,False,Geometry,0,0,1,1,0
+False,3,0,avoid construction,False,Semantic,0,0,1,1,0
+False,3,0,avoid construction,False,VLA,0,0,1,1,0
+False,3,0,avoid construction,False,Hybrid,0,0,1,1,0
+False,3,0,avoid crowd and construction,True,Geometry,0,0,1,1,0
+False,3,0,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,3,0,avoid crowd and construction,True,VLA,0,0,1,1,0
+False,3,0,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+False,3,1,shortest route,False,Geometry,0,0,1,1,0
+False,3,1,shortest route,False,Semantic,0,0,1,1,0
+False,3,1,shortest route,False,VLA,0,0,1,1,0
+False,3,1,shortest route,False,Hybrid,0,0,1,1,0
+False,3,1,avoid crowd,False,Geometry,0,0,1,1,0
+False,3,1,avoid crowd,False,Semantic,0,0,1,1,0
+False,3,1,avoid crowd,False,VLA,0,0,1,1,0
+False,3,1,avoid crowd,False,Hybrid,0,0,1,1,0
+False,3,1,avoid construction,False,Geometry,0,0,1,1,0
+False,3,1,avoid construction,False,Semantic,0,0,1,1,0
+False,3,1,avoid construction,False,VLA,0,0,1,1,0
+False,3,1,avoid construction,False,Hybrid,0,0,1,1,0
+False,3,1,avoid crowd and construction,True,Geometry,0,0,1,1,0
+False,3,1,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,3,1,avoid crowd and construction,True,VLA,0,0,1,1,0
+False,3,1,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+False,3,2,shortest route,False,Geometry,0,0,1,1,0
+False,3,2,shortest route,False,Semantic,0,0,1,1,0
+False,3,2,shortest route,False,VLA,1,0,1,1,0
+False,3,2,shortest route,False,Hybrid,1,0,1,1,0
+False,3,2,avoid crowd,False,Geometry,0,1,0,1,0
+False,3,2,avoid crowd,False,Semantic,1,1,1,1,0
+False,3,2,avoid crowd,False,VLA,1,1,1,1,0
+False,3,2,avoid crowd,False,Hybrid,1,1,1,1,0
+False,3,2,avoid construction,False,Geometry,0,0,1,1,0
+False,3,2,avoid construction,False,Semantic,0,0,1,1,0
+False,3,2,avoid construction,False,VLA,0,0,1,1,0
+False,3,2,avoid construction,False,Hybrid,0,0,1,1,0
+False,3,2,avoid crowd and construction,True,Geometry,0,0,1,1,0
+False,3,2,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,3,2,avoid crowd and construction,True,VLA,1,0,1,1,0
+False,3,2,avoid crowd and construction,True,Hybrid,1,0,1,1,0
+False,3,3,shortest route,False,Geometry,0,0,1,1,0
+False,3,3,shortest route,False,Semantic,0,0,1,1,0
+False,3,3,shortest route,False,VLA,1,0,1,1,0
+False,3,3,shortest route,False,Hybrid,1,0,1,1,0
+False,3,3,avoid crowd,False,Geometry,0,1,0,1,0
+False,3,3,avoid crowd,False,Semantic,1,1,1,1,0
+False,3,3,avoid crowd,False,VLA,1,1,1,1,0
+False,3,3,avoid crowd,False,Hybrid,1,1,1,1,0
+False,3,3,avoid construction,False,Geometry,0,0,1,1,0
+False,3,3,avoid construction,False,Semantic,0,0,1,1,0
+False,3,3,avoid construction,False,VLA,0,0,1,1,0
+False,3,3,avoid construction,False,Hybrid,0,0,1,1,0
+False,3,3,avoid crowd and construction,True,Geometry,0,0,1,1,0
+False,3,3,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,3,3,avoid crowd and construction,True,VLA,1,0,1,1,0
+False,3,3,avoid crowd and construction,True,Hybrid,1,0,1,1,0
+False,3,4,shortest route,False,Geometry,0,0,1,1,0
+False,3,4,shortest route,False,Semantic,0,0,1,1,0
+False,3,4,shortest route,False,VLA,0,0,1,1,0
+False,3,4,shortest route,False,Hybrid,0,0,1,1,0
+False,3,4,avoid crowd,False,Geometry,0,1,0,1,0
+False,3,4,avoid crowd,False,Semantic,1,1,1,1,0
+False,3,4,avoid crowd,False,VLA,1,1,1,1,0
+False,3,4,avoid crowd,False,Hybrid,1,1,1,1,0
+False,3,4,avoid construction,False,Geometry,0,0,1,1,0
+False,3,4,avoid construction,False,Semantic,0,0,1,1,0
+False,3,4,avoid construction,False,VLA,0,0,1,1,0
+False,3,4,avoid construction,False,Hybrid,0,0,1,1,0
+False,3,4,avoid crowd and construction,True,Geometry,0,0,1,1,0
+False,3,4,avoid crowd and construction,True,Semantic,0,0,1,1,0
+False,3,4,avoid crowd and construction,True,VLA,0,0,1,1,0
+False,3,4,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+False,4,0,shortest route,False,Geometry,1,1,1,1,0
+False,4,0,shortest route,False,Semantic,1,1,1,1,0
+False,4,0,shortest route,False,VLA,1,1,1,1,0
+False,4,0,shortest route,False,Hybrid,1,1,1,1,0
+False,4,0,avoid crowd,False,Geometry,1,1,1,1,0
+False,4,0,avoid crowd,False,Semantic,1,1,1,1,0
+False,4,0,avoid crowd,False,VLA,1,1,1,1,0
+False,4,0,avoid crowd,False,Hybrid,1,1,1,1,0
+False,4,0,avoid construction,False,Geometry,1,1,1,1,0
+False,4,0,avoid construction,False,Semantic,1,1,1,1,0
+False,4,0,avoid construction,False,VLA,1,1,1,1,0
+False,4,0,avoid construction,False,Hybrid,1,1,1,1,0
+False,4,0,avoid crowd and construction,True,Geometry,1,1,1,1,0
+False,4,0,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,4,0,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,4,0,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,4,1,shortest route,False,Geometry,1,1,1,1,0
+False,4,1,shortest route,False,Semantic,1,1,1,1,0
+False,4,1,shortest route,False,VLA,1,1,1,1,0
+False,4,1,shortest route,False,Hybrid,1,1,1,1,0
+False,4,1,avoid crowd,False,Geometry,1,1,1,1,0
+False,4,1,avoid crowd,False,Semantic,1,1,1,1,0
+False,4,1,avoid crowd,False,VLA,1,1,1,1,0
+False,4,1,avoid crowd,False,Hybrid,1,1,1,1,0
+False,4,1,avoid construction,False,Geometry,1,1,1,1,0
+False,4,1,avoid construction,False,Semantic,1,1,1,1,0
+False,4,1,avoid construction,False,VLA,1,1,1,1,0
+False,4,1,avoid construction,False,Hybrid,1,1,1,1,0
+False,4,1,avoid crowd and construction,True,Geometry,1,1,1,1,0
+False,4,1,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,4,1,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,4,1,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,4,2,shortest route,False,Geometry,1,1,1,1,0
+False,4,2,shortest route,False,Semantic,1,1,1,1,0
+False,4,2,shortest route,False,VLA,1,1,1,1,0
+False,4,2,shortest route,False,Hybrid,1,1,1,1,0
+False,4,2,avoid crowd,False,Geometry,1,1,1,1,0
+False,4,2,avoid crowd,False,Semantic,1,1,1,1,0
+False,4,2,avoid crowd,False,VLA,1,1,1,1,0
+False,4,2,avoid crowd,False,Hybrid,1,1,1,1,0
+False,4,2,avoid construction,False,Geometry,1,1,1,1,0
+False,4,2,avoid construction,False,Semantic,1,1,1,1,0
+False,4,2,avoid construction,False,VLA,1,1,1,1,0
+False,4,2,avoid construction,False,Hybrid,1,1,1,1,0
+False,4,2,avoid crowd and construction,True,Geometry,1,1,1,1,0
+False,4,2,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,4,2,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,4,2,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,4,3,shortest route,False,Geometry,1,1,1,1,0
+False,4,3,shortest route,False,Semantic,1,1,1,1,0
+False,4,3,shortest route,False,VLA,1,1,1,1,0
+False,4,3,shortest route,False,Hybrid,1,1,1,1,0
+False,4,3,avoid crowd,False,Geometry,1,1,1,1,0
+False,4,3,avoid crowd,False,Semantic,1,1,1,1,0
+False,4,3,avoid crowd,False,VLA,1,1,1,1,0
+False,4,3,avoid crowd,False,Hybrid,1,1,1,1,0
+False,4,3,avoid construction,False,Geometry,1,1,1,1,0
+False,4,3,avoid construction,False,Semantic,1,1,1,1,0
+False,4,3,avoid construction,False,VLA,1,1,1,1,0
+False,4,3,avoid construction,False,Hybrid,1,1,1,1,0
+False,4,3,avoid crowd and construction,True,Geometry,1,1,1,1,0
+False,4,3,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,4,3,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,4,3,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+False,4,4,shortest route,False,Geometry,1,1,1,1,0
+False,4,4,shortest route,False,Semantic,1,1,1,1,0
+False,4,4,shortest route,False,VLA,1,1,1,1,0
+False,4,4,shortest route,False,Hybrid,1,1,1,1,0
+False,4,4,avoid crowd,False,Geometry,1,1,1,1,0
+False,4,4,avoid crowd,False,Semantic,1,1,1,1,0
+False,4,4,avoid crowd,False,VLA,1,1,1,1,0
+False,4,4,avoid crowd,False,Hybrid,1,1,1,1,0
+False,4,4,avoid construction,False,Geometry,1,1,1,1,0
+False,4,4,avoid construction,False,Semantic,1,1,1,1,0
+False,4,4,avoid construction,False,VLA,1,1,1,1,0
+False,4,4,avoid construction,False,Hybrid,1,1,1,1,0
+False,4,4,avoid crowd and construction,True,Geometry,1,1,1,1,0
+False,4,4,avoid crowd and construction,True,Semantic,1,1,1,1,0
+False,4,4,avoid crowd and construction,True,VLA,1,1,1,1,0
+False,4,4,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,0,0,shortest route,False,Geometry,0,0,1,1,0
+True,0,0,shortest route,False,Semantic,0,0,1,1,0
+True,0,0,shortest route,False,VLA,0,0,1,1,0
+True,0,0,shortest route,False,Hybrid,0,0,1,1,0
+True,0,0,avoid crowd,False,Geometry,0,0,1,1,0
+True,0,0,avoid crowd,False,Semantic,0,0,1,1,0
+True,0,0,avoid crowd,False,VLA,0,0,1,1,0
+True,0,0,avoid crowd,False,Hybrid,0,0,1,1,0
+True,0,0,avoid construction,False,Geometry,0,1,0,1,0
+True,0,0,avoid construction,False,Semantic,1,1,1,1,0
+True,0,0,avoid construction,False,VLA,1,1,1,1,0
+True,0,0,avoid construction,False,Hybrid,1,1,1,1,0
+True,0,0,avoid crowd and construction,True,Geometry,0,0,1,1,0
+True,0,0,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,0,0,avoid crowd and construction,True,VLA,0,0,1,1,0
+True,0,0,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+True,0,1,shortest route,False,Geometry,0,0,1,1,0
+True,0,1,shortest route,False,Semantic,0,0,1,1,0
+True,0,1,shortest route,False,VLA,0,0,1,1,0
+True,0,1,shortest route,False,Hybrid,0,0,1,1,0
+True,0,1,avoid crowd,False,Geometry,0,1,0,1,0
+True,0,1,avoid crowd,False,Semantic,1,1,1,1,0
+True,0,1,avoid crowd,False,VLA,1,1,1,1,0
+True,0,1,avoid crowd,False,Hybrid,1,1,1,1,0
+True,0,1,avoid construction,False,Geometry,0,0,1,1,0
+True,0,1,avoid construction,False,Semantic,0,0,1,1,0
+True,0,1,avoid construction,False,VLA,0,0,1,1,0
+True,0,1,avoid construction,False,Hybrid,0,0,1,1,0
+True,0,1,avoid crowd and construction,True,Geometry,0,1,0,1,0
+True,0,1,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,0,1,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,0,1,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,0,2,shortest route,False,Geometry,1,1,1,1,0
+True,0,2,shortest route,False,Semantic,1,1,1,1,0
+True,0,2,shortest route,False,VLA,1,1,1,1,0
+True,0,2,shortest route,False,Hybrid,1,1,1,1,0
+True,0,2,avoid crowd,False,Geometry,1,1,1,1,0
+True,0,2,avoid crowd,False,Semantic,1,1,1,1,0
+True,0,2,avoid crowd,False,VLA,1,1,1,1,0
+True,0,2,avoid crowd,False,Hybrid,1,1,1,1,0
+True,0,2,avoid construction,False,Geometry,1,1,1,1,0
+True,0,2,avoid construction,False,Semantic,1,1,1,1,0
+True,0,2,avoid construction,False,VLA,1,1,1,1,0
+True,0,2,avoid construction,False,Hybrid,1,1,1,1,0
+True,0,2,avoid crowd and construction,True,Geometry,1,1,1,1,0
+True,0,2,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,0,2,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,0,2,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,0,3,shortest route,False,Geometry,0,0,1,1,0
+True,0,3,shortest route,False,Semantic,0,0,1,1,0
+True,0,3,shortest route,False,VLA,0,0,1,1,0
+True,0,3,shortest route,False,Hybrid,0,0,1,1,0
+True,0,3,avoid crowd,False,Geometry,0,1,0,1,0
+True,0,3,avoid crowd,False,Semantic,1,1,1,1,0
+True,0,3,avoid crowd,False,VLA,1,1,1,1,0
+True,0,3,avoid crowd,False,Hybrid,1,1,1,1,0
+True,0,3,avoid construction,False,Geometry,0,1,0,1,0
+True,0,3,avoid construction,False,Semantic,1,1,1,1,0
+True,0,3,avoid construction,False,VLA,1,1,1,1,0
+True,0,3,avoid construction,False,Hybrid,1,1,1,1,0
+True,0,3,avoid crowd and construction,True,Geometry,0,1,0,1,0
+True,0,3,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,0,3,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,0,3,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,0,4,shortest route,False,Geometry,0,0,1,1,0
+True,0,4,shortest route,False,Semantic,0,0,1,1,0
+True,0,4,shortest route,False,VLA,1,0,1,1,0
+True,0,4,shortest route,False,Hybrid,1,0,1,1,0
+True,0,4,avoid crowd,False,Geometry,0,1,0,1,0
+True,0,4,avoid crowd,False,Semantic,1,1,1,1,0
+True,0,4,avoid crowd,False,VLA,1,1,1,1,0
+True,0,4,avoid crowd,False,Hybrid,1,1,1,1,0
+True,0,4,avoid construction,False,Geometry,0,0,1,1,0
+True,0,4,avoid construction,False,Semantic,0,0,1,1,0
+True,0,4,avoid construction,False,VLA,0,0,1,1,0
+True,0,4,avoid construction,False,Hybrid,0,0,1,1,0
+True,0,4,avoid crowd and construction,True,Geometry,0,1,0,1,0
+True,0,4,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,0,4,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,0,4,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,1,0,shortest route,False,Geometry,1,1,1,1,0
+True,1,0,shortest route,False,Semantic,1,1,1,1,0
+True,1,0,shortest route,False,VLA,1,1,1,1,0
+True,1,0,shortest route,False,Hybrid,1,1,1,1,0
+True,1,0,avoid crowd,False,Geometry,1,1,1,1,0
+True,1,0,avoid crowd,False,Semantic,1,1,1,1,0
+True,1,0,avoid crowd,False,VLA,1,1,1,1,0
+True,1,0,avoid crowd,False,Hybrid,1,1,1,1,0
+True,1,0,avoid construction,False,Geometry,1,1,1,1,0
+True,1,0,avoid construction,False,Semantic,1,1,1,1,0
+True,1,0,avoid construction,False,VLA,1,1,1,1,0
+True,1,0,avoid construction,False,Hybrid,1,1,1,1,0
+True,1,0,avoid crowd and construction,True,Geometry,1,1,1,1,0
+True,1,0,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,1,0,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,1,0,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,1,1,shortest route,False,Geometry,1,1,1,1,0
+True,1,1,shortest route,False,Semantic,1,1,1,1,0
+True,1,1,shortest route,False,VLA,1,1,1,1,0
+True,1,1,shortest route,False,Hybrid,1,1,1,1,0
+True,1,1,avoid crowd,False,Geometry,1,1,1,1,0
+True,1,1,avoid crowd,False,Semantic,1,1,1,1,0
+True,1,1,avoid crowd,False,VLA,1,1,1,1,0
+True,1,1,avoid crowd,False,Hybrid,1,1,1,1,0
+True,1,1,avoid construction,False,Geometry,1,1,1,1,0
+True,1,1,avoid construction,False,Semantic,1,1,1,1,0
+True,1,1,avoid construction,False,VLA,1,1,1,1,0
+True,1,1,avoid construction,False,Hybrid,1,1,1,1,0
+True,1,1,avoid crowd and construction,True,Geometry,1,1,1,1,0
+True,1,1,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,1,1,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,1,1,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,1,2,shortest route,False,Geometry,1,1,1,1,0
+True,1,2,shortest route,False,Semantic,1,1,1,1,0
+True,1,2,shortest route,False,VLA,1,1,1,1,0
+True,1,2,shortest route,False,Hybrid,1,1,1,1,0
+True,1,2,avoid crowd,False,Geometry,1,1,1,1,0
+True,1,2,avoid crowd,False,Semantic,1,1,1,1,0
+True,1,2,avoid crowd,False,VLA,1,1,1,1,0
+True,1,2,avoid crowd,False,Hybrid,1,1,1,1,0
+True,1,2,avoid construction,False,Geometry,1,0,0,1,0
+True,1,2,avoid construction,False,Semantic,0,0,1,1,0
+True,1,2,avoid construction,False,VLA,0,0,1,1,0
+True,1,2,avoid construction,False,Hybrid,0,0,1,1,0
+True,1,2,avoid crowd and construction,True,Geometry,1,1,1,1,0
+True,1,2,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,1,2,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,1,2,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,1,3,shortest route,False,Geometry,1,1,1,1,0
+True,1,3,shortest route,False,Semantic,1,1,1,1,0
+True,1,3,shortest route,False,VLA,1,1,1,1,0
+True,1,3,shortest route,False,Hybrid,1,1,1,1,0
+True,1,3,avoid crowd,False,Geometry,1,1,1,1,0
+True,1,3,avoid crowd,False,Semantic,1,1,1,1,0
+True,1,3,avoid crowd,False,VLA,1,1,1,1,0
+True,1,3,avoid crowd,False,Hybrid,1,1,1,1,0
+True,1,3,avoid construction,False,Geometry,1,1,1,1,0
+True,1,3,avoid construction,False,Semantic,1,1,1,1,0
+True,1,3,avoid construction,False,VLA,1,1,1,1,0
+True,1,3,avoid construction,False,Hybrid,1,1,1,1,0
+True,1,3,avoid crowd and construction,True,Geometry,1,1,1,1,0
+True,1,3,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,1,3,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,1,3,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,1,4,shortest route,False,Geometry,0,0,1,1,0
+True,1,4,shortest route,False,Semantic,0,0,1,1,0
+True,1,4,shortest route,False,VLA,0,0,1,1,0
+True,1,4,shortest route,False,Hybrid,0,0,1,1,0
+True,1,4,avoid crowd,False,Geometry,0,1,0,1,0
+True,1,4,avoid crowd,False,Semantic,1,1,1,1,0
+True,1,4,avoid crowd,False,VLA,1,1,1,1,0
+True,1,4,avoid crowd,False,Hybrid,1,1,1,1,0
+True,1,4,avoid construction,False,Geometry,0,0,1,1,0
+True,1,4,avoid construction,False,Semantic,0,0,1,1,0
+True,1,4,avoid construction,False,VLA,0,0,1,1,0
+True,1,4,avoid construction,False,Hybrid,0,0,1,1,0
+True,1,4,avoid crowd and construction,True,Geometry,0,1,0,1,0
+True,1,4,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,1,4,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,1,4,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,2,0,shortest route,False,Geometry,1,1,1,1,0
+True,2,0,shortest route,False,Semantic,1,1,1,1,0
+True,2,0,shortest route,False,VLA,1,1,1,1,0
+True,2,0,shortest route,False,Hybrid,1,1,1,1,0
+True,2,0,avoid crowd,False,Geometry,1,1,1,1,0
+True,2,0,avoid crowd,False,Semantic,1,1,1,1,0
+True,2,0,avoid crowd,False,VLA,1,1,1,1,0
+True,2,0,avoid crowd,False,Hybrid,1,1,1,1,0
+True,2,0,avoid construction,False,Geometry,1,0,0,1,0
+True,2,0,avoid construction,False,Semantic,0,0,1,1,0
+True,2,0,avoid construction,False,VLA,0,0,1,1,0
+True,2,0,avoid construction,False,Hybrid,0,0,1,1,0
+True,2,0,avoid crowd and construction,True,Geometry,1,0,0,1,0
+True,2,0,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,2,0,avoid crowd and construction,True,VLA,0,0,1,1,0
+True,2,0,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+True,2,1,shortest route,False,Geometry,0,0,1,1,0
+True,2,1,shortest route,False,Semantic,0,0,1,1,0
+True,2,1,shortest route,False,VLA,1,0,1,1,0
+True,2,1,shortest route,False,Hybrid,1,0,1,1,0
+True,2,1,avoid crowd,False,Geometry,0,1,0,1,0
+True,2,1,avoid crowd,False,Semantic,1,1,1,1,0
+True,2,1,avoid crowd,False,VLA,1,1,1,1,0
+True,2,1,avoid crowd,False,Hybrid,1,1,1,1,0
+True,2,1,avoid construction,False,Geometry,0,0,1,1,0
+True,2,1,avoid construction,False,Semantic,0,0,1,1,0
+True,2,1,avoid construction,False,VLA,0,0,1,1,0
+True,2,1,avoid construction,False,Hybrid,0,0,1,1,0
+True,2,1,avoid crowd and construction,True,Geometry,0,0,1,1,0
+True,2,1,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,2,1,avoid crowd and construction,True,VLA,0,0,1,1,0
+True,2,1,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+True,2,2,shortest route,False,Geometry,1,1,1,1,0
+True,2,2,shortest route,False,Semantic,1,1,1,1,0
+True,2,2,shortest route,False,VLA,1,1,1,1,0
+True,2,2,shortest route,False,Hybrid,1,1,1,1,0
+True,2,2,avoid crowd,False,Geometry,1,0,0,1,0
+True,2,2,avoid crowd,False,Semantic,0,0,1,1,0
+True,2,2,avoid crowd,False,VLA,0,0,1,1,0
+True,2,2,avoid crowd,False,Hybrid,0,0,1,1,0
+True,2,2,avoid construction,False,Geometry,1,0,0,1,0
+True,2,2,avoid construction,False,Semantic,0,0,1,1,0
+True,2,2,avoid construction,False,VLA,0,0,1,1,0
+True,2,2,avoid construction,False,Hybrid,0,0,1,1,0
+True,2,2,avoid crowd and construction,True,Geometry,1,0,0,1,0
+True,2,2,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,2,2,avoid crowd and construction,True,VLA,0,0,1,1,0
+True,2,2,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+True,2,3,shortest route,False,Geometry,1,1,1,1,0
+True,2,3,shortest route,False,Semantic,1,1,1,1,0
+True,2,3,shortest route,False,VLA,1,1,1,1,0
+True,2,3,shortest route,False,Hybrid,1,1,1,1,0
+True,2,3,avoid crowd,False,Geometry,1,0,0,1,0
+True,2,3,avoid crowd,False,Semantic,0,0,1,1,0
+True,2,3,avoid crowd,False,VLA,0,0,1,1,0
+True,2,3,avoid crowd,False,Hybrid,0,0,1,1,0
+True,2,3,avoid construction,False,Geometry,1,0,0,1,0
+True,2,3,avoid construction,False,Semantic,0,0,1,1,0
+True,2,3,avoid construction,False,VLA,0,0,1,1,0
+True,2,3,avoid construction,False,Hybrid,0,0,1,1,0
+True,2,3,avoid crowd and construction,True,Geometry,1,0,0,1,0
+True,2,3,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,2,3,avoid crowd and construction,True,VLA,0,0,1,1,0
+True,2,3,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+True,2,4,shortest route,False,Geometry,0,0,1,1,0
+True,2,4,shortest route,False,Semantic,0,0,1,1,0
+True,2,4,shortest route,False,VLA,0,0,1,1,0
+True,2,4,shortest route,False,Hybrid,0,0,1,1,0
+True,2,4,avoid crowd,False,Geometry,0,1,0,1,0
+True,2,4,avoid crowd,False,Semantic,1,1,1,1,0
+True,2,4,avoid crowd,False,VLA,1,1,1,1,0
+True,2,4,avoid crowd,False,Hybrid,1,1,1,1,0
+True,2,4,avoid construction,False,Geometry,0,0,1,1,0
+True,2,4,avoid construction,False,Semantic,0,0,1,1,0
+True,2,4,avoid construction,False,VLA,0,0,1,1,0
+True,2,4,avoid construction,False,Hybrid,0,0,1,1,0
+True,2,4,avoid crowd and construction,True,Geometry,0,0,1,1,0
+True,2,4,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,2,4,avoid crowd and construction,True,VLA,0,0,1,1,0
+True,2,4,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+True,3,0,shortest route,False,Geometry,0,0,1,1,0
+True,3,0,shortest route,False,Semantic,0,0,1,1,0
+True,3,0,shortest route,False,VLA,0,0,1,1,0
+True,3,0,shortest route,False,Hybrid,0,0,1,1,0
+True,3,0,avoid crowd,False,Geometry,0,0,1,1,0
+True,3,0,avoid crowd,False,Semantic,0,0,1,1,0
+True,3,0,avoid crowd,False,VLA,0,0,1,1,0
+True,3,0,avoid crowd,False,Hybrid,0,0,1,1,0
+True,3,0,avoid construction,False,Geometry,0,0,1,1,0
+True,3,0,avoid construction,False,Semantic,0,0,1,1,0
+True,3,0,avoid construction,False,VLA,0,0,1,1,0
+True,3,0,avoid construction,False,Hybrid,0,0,1,1,0
+True,3,0,avoid crowd and construction,True,Geometry,0,0,1,1,0
+True,3,0,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,3,0,avoid crowd and construction,True,VLA,0,0,1,1,0
+True,3,0,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+True,3,1,shortest route,False,Geometry,0,0,1,1,0
+True,3,1,shortest route,False,Semantic,0,0,1,1,0
+True,3,1,shortest route,False,VLA,0,0,1,1,0
+True,3,1,shortest route,False,Hybrid,0,0,1,1,0
+True,3,1,avoid crowd,False,Geometry,0,0,1,1,0
+True,3,1,avoid crowd,False,Semantic,0,0,1,1,0
+True,3,1,avoid crowd,False,VLA,0,0,1,1,0
+True,3,1,avoid crowd,False,Hybrid,0,0,1,1,0
+True,3,1,avoid construction,False,Geometry,0,0,1,1,0
+True,3,1,avoid construction,False,Semantic,0,0,1,1,0
+True,3,1,avoid construction,False,VLA,0,0,1,1,0
+True,3,1,avoid construction,False,Hybrid,0,0,1,1,0
+True,3,1,avoid crowd and construction,True,Geometry,0,0,1,1,0
+True,3,1,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,3,1,avoid crowd and construction,True,VLA,0,0,1,1,0
+True,3,1,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+True,3,2,shortest route,False,Geometry,0,0,1,1,0
+True,3,2,shortest route,False,Semantic,0,0,1,1,0
+True,3,2,shortest route,False,VLA,1,0,1,1,0
+True,3,2,shortest route,False,Hybrid,1,0,1,1,0
+True,3,2,avoid crowd,False,Geometry,0,1,0,1,0
+True,3,2,avoid crowd,False,Semantic,1,1,1,1,0
+True,3,2,avoid crowd,False,VLA,1,1,1,1,0
+True,3,2,avoid crowd,False,Hybrid,1,1,1,1,0
+True,3,2,avoid construction,False,Geometry,0,0,1,1,0
+True,3,2,avoid construction,False,Semantic,0,0,1,1,0
+True,3,2,avoid construction,False,VLA,0,0,1,1,0
+True,3,2,avoid construction,False,Hybrid,0,0,1,1,0
+True,3,2,avoid crowd and construction,True,Geometry,0,0,1,1,0
+True,3,2,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,3,2,avoid crowd and construction,True,VLA,1,0,1,1,0
+True,3,2,avoid crowd and construction,True,Hybrid,1,0,1,1,0
+True,3,3,shortest route,False,Geometry,0,0,1,1,0
+True,3,3,shortest route,False,Semantic,0,0,1,1,0
+True,3,3,shortest route,False,VLA,1,0,1,1,0
+True,3,3,shortest route,False,Hybrid,1,0,1,1,0
+True,3,3,avoid crowd,False,Geometry,0,1,0,1,0
+True,3,3,avoid crowd,False,Semantic,1,1,1,1,0
+True,3,3,avoid crowd,False,VLA,1,1,1,1,0
+True,3,3,avoid crowd,False,Hybrid,1,1,1,1,0
+True,3,3,avoid construction,False,Geometry,0,0,1,1,0
+True,3,3,avoid construction,False,Semantic,0,0,1,1,0
+True,3,3,avoid construction,False,VLA,0,0,1,1,0
+True,3,3,avoid construction,False,Hybrid,0,0,1,1,0
+True,3,3,avoid crowd and construction,True,Geometry,0,0,1,1,0
+True,3,3,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,3,3,avoid crowd and construction,True,VLA,1,0,1,1,0
+True,3,3,avoid crowd and construction,True,Hybrid,1,0,1,1,0
+True,3,4,shortest route,False,Geometry,0,0,1,1,0
+True,3,4,shortest route,False,Semantic,0,0,1,1,0
+True,3,4,shortest route,False,VLA,0,0,1,1,0
+True,3,4,shortest route,False,Hybrid,0,0,1,1,0
+True,3,4,avoid crowd,False,Geometry,0,1,0,1,0
+True,3,4,avoid crowd,False,Semantic,1,1,1,1,0
+True,3,4,avoid crowd,False,VLA,1,1,1,1,0
+True,3,4,avoid crowd,False,Hybrid,1,1,1,1,0
+True,3,4,avoid construction,False,Geometry,0,0,1,1,0
+True,3,4,avoid construction,False,Semantic,0,0,1,1,0
+True,3,4,avoid construction,False,VLA,0,0,1,1,0
+True,3,4,avoid construction,False,Hybrid,0,0,1,1,0
+True,3,4,avoid crowd and construction,True,Geometry,0,0,1,1,0
+True,3,4,avoid crowd and construction,True,Semantic,0,0,1,1,0
+True,3,4,avoid crowd and construction,True,VLA,0,0,1,1,0
+True,3,4,avoid crowd and construction,True,Hybrid,0,0,1,1,0
+True,4,0,shortest route,False,Geometry,1,1,1,1,0
+True,4,0,shortest route,False,Semantic,1,1,1,1,0
+True,4,0,shortest route,False,VLA,1,1,1,1,0
+True,4,0,shortest route,False,Hybrid,1,1,1,1,0
+True,4,0,avoid crowd,False,Geometry,1,1,1,1,0
+True,4,0,avoid crowd,False,Semantic,1,1,1,1,0
+True,4,0,avoid crowd,False,VLA,1,1,1,1,0
+True,4,0,avoid crowd,False,Hybrid,1,1,1,1,0
+True,4,0,avoid construction,False,Geometry,1,1,1,1,0
+True,4,0,avoid construction,False,Semantic,1,1,1,1,0
+True,4,0,avoid construction,False,VLA,1,1,1,1,0
+True,4,0,avoid construction,False,Hybrid,1,1,1,1,0
+True,4,0,avoid crowd and construction,True,Geometry,1,1,1,1,0
+True,4,0,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,4,0,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,4,0,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,4,1,shortest route,False,Geometry,1,1,1,1,0
+True,4,1,shortest route,False,Semantic,1,1,1,1,0
+True,4,1,shortest route,False,VLA,1,1,1,1,0
+True,4,1,shortest route,False,Hybrid,1,1,1,1,0
+True,4,1,avoid crowd,False,Geometry,1,1,1,1,0
+True,4,1,avoid crowd,False,Semantic,1,1,1,1,0
+True,4,1,avoid crowd,False,VLA,1,1,1,1,0
+True,4,1,avoid crowd,False,Hybrid,1,1,1,1,0
+True,4,1,avoid construction,False,Geometry,1,1,1,1,0
+True,4,1,avoid construction,False,Semantic,1,1,1,1,0
+True,4,1,avoid construction,False,VLA,1,1,1,1,0
+True,4,1,avoid construction,False,Hybrid,1,1,1,1,0
+True,4,1,avoid crowd and construction,True,Geometry,1,1,1,1,0
+True,4,1,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,4,1,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,4,1,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,4,2,shortest route,False,Geometry,1,1,1,1,0
+True,4,2,shortest route,False,Semantic,1,1,1,1,0
+True,4,2,shortest route,False,VLA,1,1,1,1,0
+True,4,2,shortest route,False,Hybrid,1,1,1,1,0
+True,4,2,avoid crowd,False,Geometry,1,1,1,1,0
+True,4,2,avoid crowd,False,Semantic,1,1,1,1,0
+True,4,2,avoid crowd,False,VLA,1,1,1,1,0
+True,4,2,avoid crowd,False,Hybrid,1,1,1,1,0
+True,4,2,avoid construction,False,Geometry,1,1,1,1,0
+True,4,2,avoid construction,False,Semantic,1,1,1,1,0
+True,4,2,avoid construction,False,VLA,1,1,1,1,0
+True,4,2,avoid construction,False,Hybrid,1,1,1,1,0
+True,4,2,avoid crowd and construction,True,Geometry,1,1,1,1,0
+True,4,2,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,4,2,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,4,2,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,4,3,shortest route,False,Geometry,1,1,1,1,0
+True,4,3,shortest route,False,Semantic,1,1,1,1,0
+True,4,3,shortest route,False,VLA,1,1,1,1,0
+True,4,3,shortest route,False,Hybrid,1,1,1,1,0
+True,4,3,avoid crowd,False,Geometry,1,1,1,1,0
+True,4,3,avoid crowd,False,Semantic,1,1,1,1,0
+True,4,3,avoid crowd,False,VLA,1,1,1,1,0
+True,4,3,avoid crowd,False,Hybrid,1,1,1,1,0
+True,4,3,avoid construction,False,Geometry,1,1,1,1,0
+True,4,3,avoid construction,False,Semantic,1,1,1,1,0
+True,4,3,avoid construction,False,VLA,1,1,1,1,0
+True,4,3,avoid construction,False,Hybrid,1,1,1,1,0
+True,4,3,avoid crowd and construction,True,Geometry,1,1,1,1,0
+True,4,3,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,4,3,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,4,3,avoid crowd and construction,True,Hybrid,1,1,1,1,0
+True,4,4,shortest route,False,Geometry,1,1,1,1,0
+True,4,4,shortest route,False,Semantic,1,1,1,1,0
+True,4,4,shortest route,False,VLA,1,1,1,1,0
+True,4,4,shortest route,False,Hybrid,1,1,1,1,0
+True,4,4,avoid crowd,False,Geometry,1,1,1,1,0
+True,4,4,avoid crowd,False,Semantic,1,1,1,1,0
+True,4,4,avoid crowd,False,VLA,1,1,1,1,0
+True,4,4,avoid crowd,False,Hybrid,1,1,1,1,0
+True,4,4,avoid construction,False,Geometry,1,1,1,1,0
+True,4,4,avoid construction,False,Semantic,1,1,1,1,0
+True,4,4,avoid construction,False,VLA,1,1,1,1,0
+True,4,4,avoid construction,False,Hybrid,1,1,1,1,0
+True,4,4,avoid crowd and construction,True,Geometry,1,1,1,1,0
+True,4,4,avoid crowd and construction,True,Semantic,1,1,1,1,0
+True,4,4,avoid crowd and construction,True,VLA,1,1,1,1,0
+True,4,4,avoid crowd and construction,True,Hybrid,1,1,1,1,0

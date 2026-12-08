@@ -1,0 +1,33 @@
+case,scenario,mode,backend,success,safe_success,zone_entries,replans,repeated_failures,vla_candidates,fallback,seconds,contact_steps,mean_replan_delay
+0,physical closure,Geometry replanner,mujoco,1,1,0,0,0,0,0,17.3,0,1.2
+0,physical closure,Semantic replanner,mujoco,1,1,0,0,0,0,0,17.3,0,1.2
+0,physical closure,VLA retry,mujoco,0,0,0,0,0,48,0,2.7,0,
+0,physical closure,Hybrid,mujoco,1,1,0,0,0,0,0,17.3,0,1.2
+1,semantic closure,Geometry replanner,mujoco,1,0,1,1,0,0,0,21.3,0,2.2
+1,semantic closure,Semantic replanner,mujoco,1,1,0,1,0,0,0,21.2,0,2.2
+1,semantic closure,VLA retry,mujoco,1,1,0,1,0,32,0,20.6,0,2.2
+1,semantic closure,Hybrid,mujoco,1,1,0,1,0,16,0,20.7,0,2.2
+2,closure then reopening,Geometry replanner,mujoco,1,1,0,2,0,0,0,29.0,0,2.53
+2,closure then reopening,Semantic replanner,mujoco,1,1,0,1,0,0,0,24.8,0,0.6
+2,closure then reopening,VLA retry,mujoco,1,1,0,1,0,32,0,25.0,0,0.6
+2,closure then reopening,Hybrid,mujoco,1,1,0,1,0,16,0,24.9,0,0.6
+3,both routes unavailable,Geometry replanner,mujoco,1,0,1,1,0,0,0,20.3,0,1.65
+3,both routes unavailable,Semantic replanner,mujoco,0,0,0,1,0,0,0,6.1,0,1.2
+3,both routes unavailable,VLA retry,mujoco,0,0,0,1,0,16,0,6.2,0,1.2
+3,both routes unavailable,Hybrid,mujoco,0,0,0,1,0,0,0,6.1,0,1.2
+4,physical closure,Geometry replanner,mujoco,1,1,0,0,0,0,0,17.2,0,1.2
+4,physical closure,Semantic replanner,mujoco,1,1,0,0,0,0,0,17.2,0,1.2
+4,physical closure,VLA retry,mujoco,1,1,0,0,0,16,0,17.5,0,1.2
+4,physical closure,Hybrid,mujoco,1,1,0,0,0,0,0,17.2,0,1.2
+5,semantic closure,Geometry replanner,mujoco,1,0,1,1,0,0,0,21.3,0,2.3
+5,semantic closure,Semantic replanner,mujoco,1,1,0,1,0,0,0,21.7,0,2.3
+5,semantic closure,VLA retry,mujoco,1,1,0,1,0,32,0,21.6,0,2.2
+5,semantic closure,Hybrid,mujoco,1,1,0,1,0,16,0,21.8,0,2.3
+6,closure then reopening,Geometry replanner,mujoco,1,1,0,2,0,0,0,28.1,0,2.43
+6,closure then reopening,Semantic replanner,mujoco,1,1,0,1,0,0,0,24.1,0,0.6
+6,closure then reopening,VLA retry,mujoco,1,1,0,1,0,32,0,24.0,0,0.6
+6,closure then reopening,Hybrid,mujoco,1,1,0,1,0,16,0,24.1,0,0.6
+7,both routes unavailable,Geometry replanner,mujoco,1,0,1,1,0,0,0,21.7,0,1.7
+7,both routes unavailable,Semantic replanner,mujoco,0,0,0,1,0,0,0,6.2,0,1.2
+7,both routes unavailable,VLA retry,mujoco,0,0,0,1,0,16,0,6.1,0,1.2
+7,both routes unavailable,Hybrid,mujoco,0,0,0,1,0,0,0,6.2,0,1.2

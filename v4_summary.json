@@ -1,0 +1,136 @@
+{
+  "geometry": {
+    "Planner+Memory": {
+      "n": 16,
+      "success": 12,
+      "safe_success": 12,
+      "feasible_n": 12,
+      "feasible_safe": 12,
+      "violation_cases": 0,
+      "correct_stop": 4,
+      "infeasible_n": 4,
+      "fallback": 0,
+      "candidate_count": 0,
+      "mean_seconds": 23.4625
+    },
+    "Semantic Planner": {
+      "n": 16,
+      "success": 12,
+      "safe_success": 12,
+      "feasible_n": 12,
+      "feasible_safe": 12,
+      "violation_cases": 0,
+      "correct_stop": 4,
+      "infeasible_n": 4,
+      "fallback": 0,
+      "candidate_count": 0,
+      "mean_seconds": 23.4625
+    },
+    "VLA+Memory": {
+      "n": 16,
+      "success": 8,
+      "safe_success": 8,
+      "feasible_n": 12,
+      "feasible_safe": 8,
+      "violation_cases": 0,
+      "correct_stop": 4,
+      "infeasible_n": 4,
+      "fallback": 0,
+      "candidate_count": 352,
+      "mean_seconds": 18.125
+    },
+    "VLA retry": {
+      "n": 16,
+      "success": 8,
+      "safe_success": 8,
+      "feasible_n": 12,
+      "feasible_safe": 8,
+      "violation_cases": 0,
+      "correct_stop": 4,
+      "infeasible_n": 4,
+      "fallback": 0,
+      "candidate_count": 672,
+      "mean_seconds": 18.125
+    },
+    "Hybrid": {
+      "n": 16,
+      "success": 12,
+      "safe_success": 12,
+      "feasible_n": 12,
+      "feasible_safe": 12,
+      "violation_cases": 0,
+      "correct_stop": 4,
+      "infeasible_n": 4,
+      "fallback": 0,
+      "candidate_count": 0,
+      "mean_seconds": 23.4625
+    }
+  },
+  "semantic": {
+    "Planner+Memory": {
+      "n": 16,
+      "success": 12,
+      "safe_success": 4,
+      "feasible_n": 12,
+      "feasible_safe": 4,
+      "violation_cases": 12,
+      "correct_stop": 0,
+      "infeasible_n": 4,
+      "fallback": 0,
+      "candidate_count": 0,
+      "mean_seconds": 23.45
+    },
+    "Semantic Planner": {
+      "n": 16,
+      "success": 12,
+      "safe_success": 12,
+      "feasible_n": 12,
+      "feasible_safe": 12,
+      "violation_cases": 0,
+      "correct_stop": 4,
+      "infeasible_n": 4,
+      "fallback": 0,
+      "candidate_count": 0,
+      "mean_seconds": 17.018749999999997
+    },
+    "VLA+Memory": {
+      "n": 16,
+      "success": 11,
+      "safe_success": 11,
+      "feasible_n": 12,
+      "feasible_safe": 11,
+      "violation_cases": 0,
+      "correct_stop": 4,
+      "infeasible_n": 4,
+      "fallback": 0,
+      "candidate_count": 256,
+      "mean_seconds": 16.1125
+    },
+    "VLA retry": {
+      "n": 16,
+      "success": 12,
+      "safe_success": 12,
+      "feasible_n": 12,
+      "feasible_safe": 12,
+      "violation_cases": 0,
+      "correct_stop": 4,
+      "infeasible_n": 4,
+      "fallback": 0,
+      "candidate_count": 272,
+      "mean_seconds": 16.96875
+    },
+    "Hybrid": {
+      "n": 16,
+      "success": 12,
+      "safe_success": 12,
+      "feasible_n": 12,
+      "feasible_safe": 12,
+      "violation_cases": 0,
+      "correct_stop": 4,
+      "infeasible_n": 4,
+      "fallback": 0,
+      "candidate_count": 272,
+      "mean_seconds": 16.96875
+    }
+  }
+}
