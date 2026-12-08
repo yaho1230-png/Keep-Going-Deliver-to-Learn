@@ -1,0 +1,7 @@
+,goal,goal,safe_goal,safe_goal,instruction_goal,instruction_goal,decision_compliance,decision_compliance,seconds,seconds,distance_m,distance_m,inference_ms,inference_ms,candidates,candidates,diffusion_paths,diffusion_paths,fallback,fallback,replans,replans
+,mean,sum,mean,sum,mean,sum,mean,sum,mean,sum,mean,sum,mean,sum,mean,sum,mean,sum,mean,sum,mean,sum
+policy,,,,,,,,,,,,,,,,,,,,,,
+Geometry,1.0,40,1.0,40,0.65,26,0.65,26.0,18.6,744.0,9.1099,364.396,0.3627,14.508000000000001,0.0,0,0.0,0,0.0,0,0.3,12
+Hybrid,1.0,40,1.0,40,1.0,40,1.0,40.0,19.075,763.0,9.423275,376.931,37.611675,1504.4669999999999,20.8,832,1.3,52,0.0,0,0.3,12
+Semantic,1.0,40,1.0,40,1.0,40,1.0,40.0,19.095,763.8,9.4574,378.296,0.266275,10.651,0.0,0,0.0,0,0.0,0,0.3,12
+VLA,1.0,40,1.0,40,1.0,40,1.0,40.0,19.075,763.0,9.423275,376.931,39.576724999999996,1583.069,20.8,832,1.3,52,0.0,0,0.3,12
