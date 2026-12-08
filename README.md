@@ -1,2 +1,144 @@
-# Keep-Going-Deliver-to-Learn
-Physical AI Hackathon 2026, Adaptive Autonomous Delivery Robot
+# Deliver-to-Learn | KEEP GOING V10
+
+**From Navigation to Adaptation — 길을 찾는 로봇에서 변화에 적응하는 로봇으로**
+
+Physical AI Hackathon 2026, Team 01. 실외 배달로봇의 환경 변화 및 언어 조건에 따른 적응형 주행을 검증하는 교육용 PoC다. 실제 로봇 상용화나 범용 자율주행 성능을 입증한 프로젝트는 아니다.
+
+## 1. Team
+
+1조 Keep Going (킵고잉): 권영근, 박대성, 임현정, 설재찬.
+
+## 2. Problem & business value
+
+실외 배달로봇 제조사 및 운영사는 서비스 지역이 늘어날수록 공사, 혼잡, 임시 통행 제한 등 예외 상황에 대응해야 한다. 기존 경로를 재계산하는 것뿐 아니라 이동 가능 여부, 현재 지시, 환경 변화와 실행 경험을 반영하는 것이 목표다. 기존 Planner를 대체하지 않고 학습 기반 행동 생성과 결합한다.
+
+사업 가설은 원격 관제 개입 및 신규 지역 데이터 수집 부담 감소다. 예시: 로봇 100대, 대당 하루 20건, 월 30일, 개입당 5분, 시간당 인건비 30,000원, 개입률 10%→5%, 추가 AI 비용 5원/건이라면 월 720만원(배송당 120원), 연 8,640만원의 순절감 가능성이 있다. 이는 실측값이 아닌 가정이며 개발비, 유지보수, 인력 재배치 등을 별도 검증해야 한다.
+
+## 3. System architecture
+
+```mermaid
+flowchart TD
+ A[합성 환경 지도, 제한된 언어 조건, 배송 목표] --> B[System 2: 상태 판단, 실패 기억, 환경 갱신, 대기 및 재계획]
+ B --> C[System 1: 기존 Planner 또는 V9 학습 기반 통로 선택]
+ C --> D[V8 Diffusion waypoint 생성 또는 기존 경로 계산]
+ D --> E[공통 안전 검사, 평면 주행 제어]
+ E --> F[MuJoCo 실행 및 결과 기록]
+ F --> B
+```
+
+- System 2: 코드 기반 Harness, 환경 변경에 따른 기억 초기화 및 경로 재계획. LLM 기반 실시간 추론 시스템은 아니다.
+- System 1: V9의 32×32 합성 특징 지도 및 제한된 언어 조건 기반 통로 선택, V8의 CNN과 토큰 임베딩 기반 Diffusion(16개 XY waypoint), 안전 검증 및 경로 추종. Hybrid는 필요시 동일 통로의 전문가 경로로 대체할 수 있다.
+- SWM 및 Qwen-VL은 별도의 시각 분석 탐색 실험이다. 현재 주행 루프나 모델 학습과 자동으로 연결되지 않았다.
+
+## 4. Reproduce in Google Colab
+
+1. [V10_Colab.ipynb](notebooks/V10_Colab.ipynb)를 다운로드한다.
+2. [Google Colab](https://colab.research.google.com/)에서 노트북을 업로드한다.
+3. 런타임 유형을 T4 GPU로 변경한 후 런타임 → 모두 실행을 선택한다.
+4. 설치 셀은 MuJoCo 3.2 이상 4 미만 및 영상 관련 패키지를 설치한다. 소스와 자체 학습 가중치는 노트북에 내장돼 있으며 재학습이 필요 없다. 모델 추론은 CPU, GPU는 EGL 3D 렌더링에 사용한다.
+5. Benchmark 160회에서 `backend=mujoco`인지 확인하고, 3D 비교 영상을 재생한다.
+6. 마지막 셀에서 `Keep_Going_V10_results.zip`을 다운로드한다. 렌더링 오류가 발생해도 Benchmark가 완료됐다면 마지막 셀은 별도로 실행할 수 있다.
+
+로컬 실행은 `src/`에 `models/`의 두 가중치 파일을 복사한 뒤, `src/`에서 아래 명령을 실행한다(Python, PyTorch, NumPy, pandas, MuJoCo, imageio, imageio-ffmpeg 및 EGL 환경 필요).
+
+```bash
+python v10.py --backend mujoco --cases 10 --out v10_results
+python render_v10.py --out v10_results
+# 물리 실행 후 상태 기록의 2D 재생 옵션
+python render_v10.py --out v10_results --2d
+```
+
+## 5. Experimental results
+
+아래 수치는 저장된 실험 CSV와 결과 요약을 기준으로 한다. 서로 다른 실험의 성공률을 합산하지 않는다.
+
+| Version | 목적 | 실행 방식 | 평가 규모 |
+|---|---|---|---:|
+| V4 | 정적 환경, 의미 제약 | MuJoCo | 32개 조건 × 5개 정책 = 160 |
+| V8 | 주행 중 환경 변화 | MuJoCo | 8개 조건 × 4개 정책 = 32 |
+| V9 | 언어 조건 및 미학습 명령 조합 | 합성 경로 선택 평가 | 800 |
+| V10 | 언어 조건, Diffusion, 주행 통합 | MuJoCo | 10개 환경 × 4개 명령 × 4개 정책 = 160 |
+
+MuJoCo 총 352회, 별도 V9 모델 평가 800회. 반복 무작위 시험이나 통계적 우위 검증을 의미하지 않는다.
+
+### V4 — 정적 환경 안전 도착률
+
+| 정책 | 기하 환경 (n=16) | 의미 제약 환경 (n=16) |
+|---|---:|---:|
+| Planner + Memory | 75% | 25% |
+| Semantic Planner | 75% | 75% |
+| VLA + Memory | 50% | 68.75% |
+| VLA Retry | 50% | 75% |
+| Hybrid | 75% | 75% |
+
+[상세 CSV](results/V4/benchmark.csv), [요약](results/V4/summary.json). Hybrid는 통행 가능한 조건 24/24에서 안전 도착했다. 통행 불가능 조건에서의 안전 정지는 도착과 별도로 평가했다.
+
+### V8 — 동적 환경 안전 도착률
+
+| 정책 | 안전 도착 (n=8) | 금지구역 진입 |
+|---|---:|---:|
+| Geometry Replanner | 4/8 (50%) | 4 |
+| Semantic Replanner | 6/8 (75%) | 0 |
+| VLA Retry | 5/8 (62.5%) | 0 |
+| Hybrid | 6/8 (75%) | 0 |
+
+[상세 CSV](results/V8/dynamic_benchmark.csv), [이벤트 로그](results/V8/events.json). 안전 대기와 통로 재개방 후 재출발을 확인했다.
+
+### V9 — 언어 조건 및 명령 조합
+
+2,400개 합성 학습 샘플, 35 epoch. 25개 테스트 특징 집합 × 2개 표시 배치 × 4개 명령 × 4개 정책 = 800회 평가. Geometry의 지시 준수율 76%, Semantic/VLA/Hybrid는 각각 100%. 혼잡 회피와 공사 회피의 미학습 조합도 제한된 조건 표현에서 수행했다. 일반 자연어 이해나 물리 주행 평가가 아니다. [상세 CSV](results/V9/benchmark.csv), [학습 기록](results/V9/training.csv).
+
+### V10 — 최종 통합 검증
+
+| 정책 | 안전 도착 | 지시 준수 안전 도착 | 평균 행동 계산 시간 |
+|---|---:|---:|---:|
+| Geometry | 40/40 | 26/40 (65%) | 0.36 ms |
+| Semantic | 40/40 | 40/40 (100%) | 0.27 ms |
+| VLA + Diffusion | 40/40 | 40/40 (100%) | 39.58 ms |
+| Hybrid | 40/40 | 40/40 (100%) | 37.61 ms |
+
+Hybrid: 미학습 복합 조건 10/10, 새 장애물 환경 16/16, Diffusion 후보 832개, 채택 경로 52개(재계획 포함), fallback 0회, 재계획 12회. [Benchmark](results/V10/benchmark.csv), [정책 요약](results/V10/summary.csv), [조건별 결과](results/V10/by_condition.csv), [이벤트 로그](results/V10/events.json).
+
+**평가 기준:** 지시 준수 안전 도착은 목적지 도착, 안전 조건 및 당시 이용 가능한 통로 중 정의된 비용 기준을 만족하는 것이다. 비용은 양자화된 전문가 경로 길이와 요청된 혼잡/공사 비용의 합이다. 회피는 절대 금지가 아닌 우선순위이며, 양쪽 조건을 동시에 피할 수 없는 경우 합산 비용을 최소화한다. Geometry는 선택적 의미 비용을 제외하고 다른 세 정책은 동일 의미 정보를 사용한다.
+
+**결론:** 기존 기하 Planner 대비 지시 준수 안전 도착률이 65%에서 100%로 높아졌으나 Semantic Planner도 100%를 달성했다. VLA의 독립적 성능 우위, Hybrid fallback 효과 및 기억의 독립적 개선 효과는 입증하지 못했다. 통합 구조의 작동 가능성과 제한된 명령 조합의 행동 연결을 확인했다.
+
+## 6. Final 3D demos
+
+아래 영상은 V10 Colab MuJoCo 실행 상태를 재생한 합성 시뮬레이션이다. 실제 실외 로봇 촬영 영상이 아니다. HUD 보강 이전의 최종 영상을 사용한다.
+
+| Demo | Video |
+|---|---|
+| 동일 환경, 다른 언어 지시 | [MP4](demos/command_comparison_3d.mp4) |
+| 새로운 장애물 형태 | [MP4](demos/unseen_geometry_comparison_3d.mp4) |
+| 통로 차단, 안전 대기, 재개방 및 재출발 | [MP4](demos/dynamic_comparison_3d.mp4) |
+
+![동일 환경 명령 비교](results/V10/command_comparison_3d.png)
+
+## 7. Limitations & future SWM strategy
+
+- 입력은 합성 지도와 제한된 어휘 조건이며 실제 카메라 기반 범용 VLA가 아니다. L/T 장애물은 보수적인 사각 외곽 정보를 사용했다.
+- 통로 차단은 스크립트 이벤트이며 실제 센서 감지 검증이 아니다. 주행은 평면 모델이고 바퀴 접지 동역학이나 실제 보행자 상호작용 검증이 아니다.
+- SWM 공개 보행 공간 프레임을 Qwen-VL로 분석했으나 좌우 통로 분류는 unknown이었고 자동 물리 환경 매핑은 중단했다. SWM 데이터는 자체 모델 학습에 사용하지 않았다.
+- 향후 SWM 기반 시각 데이터 확장, 희귀 상황 합성, 신규 지역 사전 학습 및 시각적 Sim-to-Real 개선을 검토한다. 로봇 행동에 따른 미래 상태 예측은 별도의 행동 조건부 모델 개발이 필요하다.
+- 서울에서 부산, 도쿄, 뉴욕으로 확장하는 사업 가설: 현지 데이터 확보 → SWM 방식의 시각 데이터 확장 → 품질 검증 및 라벨링 → 실제/시뮬레이션 행동 데이터 정렬 → VLA 학습 → MuJoCo 및 현장 검증. SWM이 해당 도시를 이미 지원하거나 비용 절감이 실증됐다는 뜻은 아니다.
+- 검증 계획: 기존 데이터만 사용한 모델과 SWM 시각 데이터를 추가한 모델을 동일 미학습 실제 보행로에서 비교한다. 인식 정확도, 안전 성공률, 원격 개입률, 데이터 수집량, 신규 지역 검증 기간을 측정한다.
+
+## 8. Repository guide
+
+- `notebooks/`: 자체 가중치 내장 V10 실행 노트북
+- `src/`: V10 Python 소스 및 렌더러
+- `models/`: 자체 합성 데이터 학습 가중치
+- `results/`: 단계별 평가 결과 및 V10 상태 기록
+- `demos/`: 최종 합성 시뮬레이션 영상
+- `THIRD_PARTY_NOTICES.md`: 외부 기술 및 이용 조건
+
+## 9. References & license
+
+- [Hackathon guide](https://alohays.github.io/paper2pr/slides/lectures/assist-2026f-hackathon.html)
+- [Seoul World Model project](https://seoul-world-model.github.io/), [official repository](https://github.com/naver-ai/seoul-world-model)
+- [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct)
+- [MuJoCo](https://github.com/google-deepmind/mujoco), [PyTorch](https://pytorch.org/), [Google Colab](https://colab.research.google.com/)
+- [Diffusion Policy](https://diffusion-policy.cs.columbia.edu/)
+
+외부 SWM 영상/체크포인트 및 Qwen 모델 가중치는 이 업로드 패키지에 포함하지 않았다. 프로젝트 자체 코드의 공개 라이선스는 팀 합의 후 결정해야 하며 이 README만으로 재사용 권한을 부여하지 않는다. 공개 전 팀원 이름 게시 동의와 제3자 권리 및 라이선스를 확인한다. 상세 내용은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참고한다.
