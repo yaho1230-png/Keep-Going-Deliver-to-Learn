@@ -32,14 +32,14 @@ flowchart TD
 
 ## 4. Reproduce in Google Colab
 
-1. [V10_Colab.ipynb](notebooks/V10_Colab.ipynb)를 다운로드한다.
-2. [Google Colab](https://colab.research.google.com/)에서 노트북을 업로드한다.
+1. [Google Colab에서 V10 열기](https://colab.research.google.com/github/yaho1230-png/Keep-Going-Deliver-to-Learn/blob/main/V10_Colab.ipynb)를 선택한다.
+2. 수동으로 열려면 [V10_Colab.ipynb](V10_Colab.ipynb)를 내려받아 Colab에 업로드한다.
 3. 런타임 유형을 T4 GPU로 변경한 후 런타임 → 모두 실행을 선택한다.
 4. 설치 셀은 MuJoCo 3.2 이상 4 미만 및 영상 관련 패키지를 설치한다. 소스와 자체 학습 가중치는 노트북에 내장돼 있으며 재학습이 필요 없다. 모델 추론은 CPU, GPU는 EGL 3D 렌더링에 사용한다.
 5. Benchmark 160회에서 `backend=mujoco`인지 확인하고, 3D 비교 영상을 재생한다.
 6. 마지막 셀에서 `Keep_Going_V10_results.zip`을 다운로드한다. 렌더링 오류가 발생해도 Benchmark가 완료됐다면 마지막 셀은 별도로 실행할 수 있다.
 
-로컬 실행은 `src/`에 `models/`의 두 가중치 파일을 복사한 뒤, `src/`에서 아래 명령을 실행한다(Python, PyTorch, NumPy, pandas, MuJoCo, imageio, imageio-ffmpeg 및 EGL 환경 필요).
+로컬 실행은 저장소 최상위에서 아래 명령을 실행한다(Python, PyTorch, NumPy, pandas, MuJoCo, imageio, imageio-ffmpeg 및 EGL 환경 필요).
 
 ```bash
 python v10.py --backend mujoco --cases 10 --out v10_results
@@ -71,7 +71,7 @@ MuJoCo 총 352회, 별도 V9 모델 평가 800회. 반복 무작위 시험이나
 | VLA Retry | 50% | 75% |
 | Hybrid | 75% | 75% |
 
-[상세 CSV](results/V4/benchmark.csv), [요약](results/V4/summary.json). Hybrid는 통행 가능한 조건 24/24에서 안전 도착했다. 통행 불가능 조건에서의 안전 정지는 도착과 별도로 평가했다.
+[상세 CSV](v4_benchmark.csv), [요약](v4_summary.json). Hybrid는 통행 가능한 조건 24/24에서 안전 도착했다. 통행 불가능 조건에서의 안전 정지는 도착과 별도로 평가했다.
 
 ### V8 — 동적 환경 안전 도착률
 
@@ -82,11 +82,11 @@ MuJoCo 총 352회, 별도 V9 모델 평가 800회. 반복 무작위 시험이나
 | VLA Retry | 5/8 (62.5%) | 0 |
 | Hybrid | 6/8 (75%) | 0 |
 
-[상세 CSV](results/V8/dynamic_benchmark.csv), [이벤트 로그](results/V8/events.json). 안전 대기와 통로 재개방 후 재출발을 확인했다.
+[상세 CSV](v8_dynamic_benchmark.csv), [이벤트 로그](v8_events.json), [요약](v8_summary.json). 안전 대기와 통로 재개방 후 재출발을 확인했다.
 
 ### V9 — 언어 조건 및 명령 조합
 
-2,400개 합성 학습 샘플, 35 epoch. 25개 테스트 특징 집합 × 2개 표시 배치 × 4개 명령 × 4개 정책 = 800회 평가. Geometry의 지시 준수율 76%, Semantic/VLA/Hybrid는 각각 100%. 혼잡 회피와 공사 회피의 미학습 조합도 제한된 조건 표현에서 수행했다. 일반 자연어 이해나 물리 주행 평가가 아니다. [상세 CSV](results/V9/benchmark.csv), [학습 기록](results/V9/training.csv).
+2,400개 합성 학습 샘플, 35 epoch. 25개 테스트 특징 집합 × 2개 표시 배치 × 4개 명령 × 4개 정책 = 800회 평가. Geometry의 지시 준수율 76%, Semantic/VLA/Hybrid는 각각 100%. 혼잡 회피와 공사 회피의 미학습 조합도 제한된 조건 표현에서 수행했다. 일반 자연어 이해나 물리 주행 평가가 아니다. [상세 CSV](v9_benchmark.csv), [학습 기록](v9_training.csv), [요약](v9_summary.csv).
 
 ### V10 — 최종 통합 검증
 
@@ -97,7 +97,7 @@ MuJoCo 총 352회, 별도 V9 모델 평가 800회. 반복 무작위 시험이나
 | VLA + Diffusion | 40/40 | 40/40 (100%) | 39.58 ms |
 | Hybrid | 40/40 | 40/40 (100%) | 37.61 ms |
 
-Hybrid: 미학습 복합 조건 10/10, 새 장애물 환경 16/16, Diffusion 후보 832개, 채택 경로 52개(재계획 포함), fallback 0회, 재계획 12회. [Benchmark](results/V10/benchmark.csv), [정책 요약](results/V10/summary.csv), [조건별 결과](results/V10/by_condition.csv), [이벤트 로그](results/V10/events.json).
+Hybrid: 미학습 복합 조건 10/10, 새 장애물 환경 16/16, Diffusion 후보 832개, 채택 경로 52개(재계획 포함), fallback 0회, 재계획 12회. [Benchmark](benchmark.csv), [정책 요약](summary.csv), [조건별 결과](by_condition.csv), [이벤트 로그](events.json).
 
 **평가 기준:** 지시 준수 안전 도착은 목적지 도착, 안전 조건 및 당시 이용 가능한 통로 중 정의된 비용 기준을 만족하는 것이다. 비용은 양자화된 전문가 경로 길이와 요청된 혼잡/공사 비용의 합이다. 회피는 절대 금지가 아닌 우선순위이며, 양쪽 조건을 동시에 피할 수 없는 경우 합산 비용을 최소화한다. Geometry는 선택적 의미 비용을 제외하고 다른 세 정책은 동일 의미 정보를 사용한다.
 
@@ -109,11 +109,11 @@ Hybrid: 미학습 복합 조건 10/10, 새 장애물 환경 16/16, Diffusion 후
 
 | Demo | Video |
 |---|---|
-| 동일 환경, 다른 언어 지시 | [MP4](demos/command_comparison_3d.mp4) |
-| 새로운 장애물 형태 | [MP4](demos/unseen_geometry_comparison_3d.mp4) |
-| 통로 차단, 안전 대기, 재개방 및 재출발 | [MP4](demos/dynamic_comparison_3d.mp4) |
+| 동일 환경, 다른 언어 지시 | [MP4](command_comparison_3d.mp4) |
+| 새로운 장애물 형태 | [MP4](unseen_geometry_comparison_3d.mp4) |
+| 통로 차단, 안전 대기, 재개방 및 재출발 | [MP4](dynamic_comparison_3d.mp4) |
 
-![동일 환경 명령 비교](results/V10/command_comparison_3d.png)
+![동일 환경 명령 비교](command_comparison_3d.png)
 
 ## 7. Limitations & future SWM strategy
 
@@ -126,12 +126,14 @@ Hybrid: 미학습 복합 조건 10/10, 새 장애물 환경 16/16, Diffusion 후
 
 ## 8. Repository guide
 
-- `notebooks/`: 자체 가중치 내장 V10 실행 노트북
-- `src/`: V10 Python 소스 및 렌더러
-- `models/`: 자체 합성 데이터 학습 가중치
-- `results/`: 단계별 평가 결과 및 V10 상태 기록
-- `demos/`: 최종 합성 시뮬레이션 영상
-- `THIRD_PARTY_NOTICES.md`: 외부 기술 및 이용 조건
+저장소 최상위에 아래 파일이 있다.
+
+- [V10 Colab 노트북](V10_Colab.ipynb)
+- [V10 Python 소스](v10.py), [3D 렌더러](render_v10.py), [통로 선택 가중치](route_weights.pt), [Diffusion 가중치](vla.pt)
+- [V4 결과](v4_benchmark.csv), [V8 결과](v8_dynamic_benchmark.csv), [V9 결과](v9_benchmark.csv)
+- [V10 결과](benchmark.csv), [상태 기록](states.npz), 3D 데모 영상 3개(위 6절)
+- [외부 기술 및 이용 조건](THIRD_PARTY_NOTICES.md)
+
 
 ## 9. References & license
 
