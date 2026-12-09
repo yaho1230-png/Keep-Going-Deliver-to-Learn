@@ -1,0 +1,666 @@
+{
+  "construction": [
+    {
+      "onset": 1.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2434,
+        "closed_crossings": 0,
+        "seconds": 22.6,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2434,
+        "closed_crossings": 0,
+        "seconds": 23.6,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2406,
+        "closed_crossings": 0,
+        "seconds": 18.3,
+        "stall_s": 0.0
+      }
+    },
+    {
+      "onset": 1.5,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2434,
+        "closed_crossings": 0,
+        "seconds": 23.1,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2434,
+        "closed_crossings": 0,
+        "seconds": 24.6,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2406,
+        "closed_crossings": 0,
+        "seconds": 18.3,
+        "stall_s": 0.0
+      }
+    },
+    {
+      "onset": 2.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2434,
+        "closed_crossings": 0,
+        "seconds": 23.6,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2434,
+        "closed_crossings": 0,
+        "seconds": 24.6,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2406,
+        "closed_crossings": 0,
+        "seconds": 18.3,
+        "stall_s": 0.0
+      }
+    },
+    {
+      "onset": 2.5,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2434,
+        "closed_crossings": 0,
+        "seconds": 24.1,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 25.3,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2406,
+        "closed_crossings": 0,
+        "seconds": 18.3,
+        "stall_s": 0.0
+      }
+    },
+    {
+      "onset": 3.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 24.3,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 25.3,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2201,
+        "closed_crossings": 0,
+        "seconds": 18.7,
+        "stall_s": 0.0
+      }
+    },
+    {
+      "onset": 3.5,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 25.4,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 26.9,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2201,
+        "closed_crossings": 0,
+        "seconds": 19.2,
+        "stall_s": 0.0
+      }
+    },
+    {
+      "onset": 4.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 25.9,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 26.9,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 0,
+        "safe": 1,
+        "safe_goal": 0,
+        "min_clearance_m": 0.2201,
+        "closed_crossings": 0,
+        "seconds": 28.3,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 4.5,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 26.6,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 28.0,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 0,
+        "safe": 1,
+        "safe_goal": 0,
+        "min_clearance_m": 0.2201,
+        "closed_crossings": 0,
+        "seconds": 28.3,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 5.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 27.0,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 28.0,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 0,
+        "safe": 1,
+        "safe_goal": 0,
+        "min_clearance_m": 0.2201,
+        "closed_crossings": 0,
+        "seconds": 28.3,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 6.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 28.0,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 29.0,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 0,
+        "safe": 1,
+        "safe_goal": 0,
+        "min_clearance_m": 0.2201,
+        "closed_crossings": 0,
+        "seconds": 28.3,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 7.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 29.0,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2447,
+        "closed_crossings": 0,
+        "seconds": 30.0,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 0,
+        "safe": 1,
+        "safe_goal": 0,
+        "min_clearance_m": 0.2201,
+        "closed_crossings": 0,
+        "seconds": 28.3,
+        "stall_s": 6.6
+      }
+    }
+  ],
+  "marathon": [
+    {
+      "onset": 1.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2138,
+        "closed_crossings": 0,
+        "seconds": 16.7,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2138,
+        "closed_crossings": 0,
+        "seconds": 16.7,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 1.5,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2138,
+        "closed_crossings": 0,
+        "seconds": 16.7,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2138,
+        "closed_crossings": 0,
+        "seconds": 16.7,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 2.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2138,
+        "closed_crossings": 0,
+        "seconds": 16.7,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2138,
+        "closed_crossings": 0,
+        "seconds": 16.7,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 2.5,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2138,
+        "closed_crossings": 0,
+        "seconds": 16.7,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 17.3,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 3.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 17.3,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 17.3,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 3.5,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 19.0,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 19.7,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 4.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 19.7,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 19.7,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 4.5,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 20.9,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 21.8,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 5.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 21.8,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 21.8,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 6.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 23.9,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 23.9,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    },
+    {
+      "onset": 7.0,
+      "operator": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 25.3,
+        "stall_s": 0.0
+      },
+      "vision": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 25.3,
+        "stall_s": 0.0
+      },
+      "none": {
+        "goal": 1,
+        "safe": 1,
+        "safe_goal": 1,
+        "min_clearance_m": 0.2151,
+        "closed_crossings": 0,
+        "seconds": 30.2,
+        "stall_s": 6.6
+      }
+    }
+  ]
+}

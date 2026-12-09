@@ -14,7 +14,37 @@ Physical AI Hackathon 2026, Team 01. 실외 배달로봇의 환경 변화 및 �
 
 사업 가설은 원격 관제 개입 및 신규 지역 데이터 수집 부담 감소다. 예시: 로봇 100대, 대당 하루 20건, 월 30일, 개입당 5분, 시간당 인건비 30,000원, 개입률 10%→5%, 추가 AI 비용 5원/건이라면 월 720만원(배송당 120원), 연 8,640만원의 순절감 가능성이 있다. 이는 실측값이 아닌 가정이며 개발비, 유지보수, 인력 재배치 등을 별도 검증해야 한다.
 
-## 3. System architecture
+## 3. Core-thesis experiment — sudden disruptions, minimal human intervention
+
+핵심 문제정의: *자율주행 배달로봇은 매일 다니던 길이라도 공사로 갑자기 막히거나 마라톤 때문에 임시 보행로가 안내되는 돌발상황에서, 사람 개입을 최소화하면서 스스로 판단해 경로를 재설계하고 배달을 완수해야 한다.* 아래 실험은 이 문장을 그대로 코드로 검증한다 (`scenario_experiment.py`, `scenario_sweep.py`, `render_scenarios.py`, `video_state_replay.py`).
+
+**시나리오 2개** (둘 다 Hybrid 정책, 즉 VLA Diffusion 경로생성 사용, `events.json`에서 `source: Diffusion` 100% 확인):
+- **공사 돌발 폐쇄**: 양쪽 통로가 동시에 막혔다가 6초 뒤 한쪽만 재개통 (일시적 장애)
+- **마라톤 임시 보행로**: 평소 선호 통로가 그날 내내(재개통 없이) 막혀 대체 통로로 다녀야 함 (영구적 우회)
+
+**정보원 3가지 비교** (인간 개입을 직접 수치화):
+- **운영자(Operator)**: 사람이 즉시 정확하게 알려줌 — 빠르지만 인건비 발생
+- **비전(Vision)**: 가상의 온보드 영상 피드. 2번 연속 확인돼야 "재개통" 신뢰, 신호가 끊기면 안전하게 "막힘"으로 간주(`video_state_replay.corridor_events` 히스테리시스) — 사람 개입 0회
+- **무정보(None)**: 아무 업데이트도 못 받음 — 사람 개입 0회지만 위험 비교군
+
+### 정직성 체크: 단일 시행은 운일 수 있다
+
+처음 한 번만 돌렸을 때 "무정보도 안전 도착 100%"로 나와서, 폐쇄 시작 시각을 1~7초 사이 11가지로 바꿔가며 반복 실행했다(`scenario_sweep.py`, kinematic+MuJoCo 백엔드 교차 검증). 결과:
+
+- **공사(일시적 장애)**: 폐쇄가 로봇이 이미 한쪽 통로를 고른 뒤(t≥4초)에 일어나면, 무정보 로봇은 **양쪽을 전부 "영구 차단"으로 착각**하고 포기한다 — 테스트한 11개 타이밍 중 5개(약 45%)에서 완전한 배달 실패(`goal=0`). 충돌은 없었지만(safe=1) 목적지에 못 간다.
+- **마라톤(영구적 변화)**: 폐쇄가 한 번만 일어나고 다시 안 바뀌므로, 무정보 로봇도 결국 반대쪽으로 바꿔 성공하지만 매번 약 6.6초를 제자리에서 버둥대다 빠져나온다.
+
+즉 **"나중에 다시 열릴 수도 있는" 일시적 장애가, 무정보 로봇에게는 "영구적으로 바뀐" 경우보다 훨씬 위험**하다 — 임시로 기억한 차단을 다시 풀 방법이 없기 때문이다. 이건 우연이 아니라 구조적 이유다.
+
+| 조건 | 공사 완료 시간 | 마라톤 완료 시간 | 인간 개입 | 비고 |
+|---|---:|---:|---:|---|
+| 운영자 | 26.8s | 17.1s | 1~2회 | 가장 빠름, 인건비 발생 |
+| 비전 | 32.3s | 45.3s | 0회 | 안전, 신중해서 느림 |
+| 무정보 | **실패(goal=0)** | 30.7s(6.6초 버둥거림) | 0회 | 타이밍 운에 좌우, 공사형 장애에서 구조적으로 취약 |
+
+[결과 JSON](scenario_results/outcomes.json), [타이밍 스윕 JSON](scenario_results/sweep.json), [공사 3D 영상](scenario_results/construction_scenario_3d.mp4), [마라톤 3D 영상](scenario_results/marathon_scenario_3d.mp4). 영상/피드 라벨은 합성 데이터이며 실제 카메라 인식 결과가 아니다.
+
+## 4. System architecture
 
 ```mermaid
 flowchart TD
@@ -30,7 +60,7 @@ flowchart TD
 - System 1: V9의 32×32 합성 특징 지도 및 제한된 언어 조건 기반 통로 선택, V8의 CNN과 토큰 임베딩 기반 Diffusion(16개 XY waypoint), 안전 검증 및 경로 추종. Hybrid는 필요시 동일 통로의 전문가 경로로 대체할 수 있다.
 - SWM 및 Qwen-VL은 별도의 시각 분석 탐색 실험이다. 현재 주행 루프나 모델 학습과 자동으로 연결되지 않았다.
 
-## 4. Reproduce in Google Colab
+## 5. Reproduce in Google Colab
 
 1. [Google Colab에서 V10 열기](https://colab.research.google.com/github/yaho1230-png/Keep-Going-Deliver-to-Learn/blob/main/V10_Colab.ipynb)를 선택한다.
 2. 수동으로 열려면 [V10_Colab.ipynb](V10_Colab.ipynb)를 내려받아 Colab에 업로드한다.
@@ -50,7 +80,7 @@ python render_v10.py --out v10_results --2d
 
 `v10.py`는 로컬(Windows/macOS 포함)에서 바로 실행된다. 다만 `render_v10.py`는 `MUJOCO_GL=egl`을 강제 설정하므로 EGL 헤드리스 렌더링을 지원하는 Linux/Colab GPU 런타임에서만 동작하며, 로컬 Windows 환경에서는 렌더링 단계가 실패할 수 있다. 3D 영상 재생은 Colab에서 수행한다.
 
-## 5. Experimental results
+## 6. Experimental results (V4–V10 pipeline)
 
 아래 수치는 저장된 실험 CSV와 결과 요약을 기준으로 한다. 서로 다른 실험의 성공률을 합산하지 않는다.
 
@@ -105,7 +135,7 @@ Hybrid: 미학습 복합 조건 10/10, 새 장애물 환경 16/16, Diffusion 후
 
 **결론:** 기존 기하 Planner 대비 지시 준수 안전 도착률이 65%에서 100%로 높아졌으나 Semantic Planner도 100%를 달성했다. VLA의 독립적 성능 우위, Hybrid fallback 효과 및 기억의 독립적 개선 효과는 입증하지 못했다. 통합 구조의 작동 가능성과 제한된 명령 조합의 행동 연결을 확인했다.
 
-## 6. Final 3D demos
+## 7. Final 3D demos (V10 pipeline)
 
 아래 영상은 V10 Colab MuJoCo 실행 상태를 재생한 합성 시뮬레이션이다. 실제 실외 로봇 촬영 영상이 아니다. HUD 보강 이전의 최종 영상을 사용한다.
 
@@ -117,7 +147,7 @@ Hybrid: 미학습 복합 조건 10/10, 새 장애물 환경 16/16, Diffusion 후
 
 ![동일 환경 명령 비교](command_comparison_3d.png)
 
-## 7. Limitations & future SWM strategy
+## 8. Limitations & future SWM strategy
 
 - 입력은 합성 지도와 제한된 어휘 조건이며 실제 카메라 기반 범용 VLA가 아니다. L/T 장애물은 보수적인 사각 외곽 정보를 사용했다.
 - 통로 차단은 스크립트 이벤트이며 실제 센서 감지 검증이 아니다. 주행은 평면 모델이고 바퀴 접지 동역학이나 실제 보행자 상호작용 검증이 아니다.
@@ -126,18 +156,19 @@ Hybrid: 미학습 복합 조건 10/10, 새 장애물 환경 16/16, Diffusion 후
 - 서울에서 부산, 도쿄, 뉴욕으로 확장하는 사업 가설: 현지 데이터 확보 → SWM 방식의 시각 데이터 확장 → 품질 검증 및 라벨링 → 실제/시뮬레이션 행동 데이터 정렬 → VLA 학습 → MuJoCo 및 현장 검증. SWM이 해당 도시를 이미 지원하거나 비용 절감이 실증됐다는 뜻은 아니다.
 - 검증 계획: 기존 데이터만 사용한 모델과 SWM 시각 데이터를 추가한 모델을 동일 미학습 실제 보행로에서 비교한다. 인식 정확도, 안전 성공률, 원격 개입률, 데이터 수집량, 신규 지역 검증 기간을 측정한다.
 
-## 8. Repository guide
+## 9. Repository guide
 
 저장소 최상위에 아래 파일이 있다.
 
+- **핵심 실험(3절)**: [scenario_experiment.py](scenario_experiment.py), [scenario_sweep.py](scenario_sweep.py), [render_scenarios.py](render_scenarios.py), [video_state_replay.py](video_state_replay.py), [결과/영상](scenario_results/)
 - [V10 Colab 노트북](V10_Colab.ipynb)
 - [V10 Python 소스](v10.py), [3D 렌더러](render_v10.py), [통로 선택 가중치](route_weights.pt), [Diffusion 가중치](vla.pt)
 - [V4 결과](v4_benchmark.csv), [V8 결과](v8_dynamic_benchmark.csv), [V9 결과](v9_benchmark.csv)
-- [V10 결과](benchmark.csv), [상태 기록](states.npz), 3D 데모 영상 3개(위 6절)
+- [V10 결과](benchmark.csv), [상태 기록](states.npz), 3D 데모 영상 3개(7절)
 - [외부 기술 및 이용 조건](THIRD_PARTY_NOTICES.md)
 
 
-## 9. References & license
+## 10. References & license
 
 - [Hackathon guide](https://alohays.github.io/paper2pr/slides/lectures/assist-2026f-hackathon.html)
 - [Seoul World Model project](https://seoul-world-model.github.io/), [official repository](https://github.com/naver-ai/seoul-world-model)

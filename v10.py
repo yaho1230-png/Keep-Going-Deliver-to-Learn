@@ -73,21 +73,35 @@ def world(sc,backend):
         w.model=mj.MjModel.from_xml_string(xml);w.data=mj.MjData(w.model);w.data.qpos[:]=[*b.START,w.theta];mj.mj_forward(w.model,w.data);w.robot_id=mj.mj_name2id(w.model,mj.mjtObj.mjOBJ_GEOM,'robot_geom')
     return w
 
-def run(m,d,sc,cmd,mode,backend,seed):
+def run(m,d,sc,cmd,mode,backend,seed,*,reconsider_on_observation=False,physical_events=None):
     """Drive one (scene, command, policy) case to completion in MuJoCo/kinematic `w`.
     Each attempt: pick a corridor (Geometry/Semantic cost, or VLA raster classifier), get a
     path (planner expert or Diffusion waypoints via mobile_vla.sample, with Hybrid falling
     back to the planner if no valid diffusion sample exists), follow it with `go()`, and on
     failure remember the corridor (`known`) before retrying. Returns the full metrics/log dict
-    aggregated into benchmark.csv/summary.csv/events.json by `benchmark()`."""
+    aggregated into benchmark.csv/summary.csv/events.json by `benchmark()`.
+
+    `sc['events']` is what the robot is TOLD (its belief, e.g. an operator radio call or a
+    vision feed) and drives decision-making; `physical_events` is the ground-truth gate
+    schedule used for the actual world/collision geometry and safety scoring, letting the two
+    diverge (noisy or absent information) so `scenario_experiment.py` can compare information
+    sources under an identical physical world. When `physical_events` is None the two coincide
+    (the original behavior). `reconsider_on_observation` makes a stopped robot re-evaluate as
+    soon as its belief changes, instead of only at the next scripted event time."""
     w=world(sc,backend);c=encode(cmd);blocked=[];known=set();revision=0;idx=0;logs=[];states=[];decisions=[];crossings=[];failed=[];n=0;fallback=0;learned_used=0;elapsed=0.;replans=0;done=False;stop_reason='';last_y=w.p[1];min_clear=10.
+    physical_idx=0;physical_blocked=[]
     def apply():
-        nonlocal idx,blocked,revision
+        nonlocal idx,blocked,revision,physical_idx,physical_blocked
         while idx<len(sc['events']) and w.time+1e-6>=sc['events'][idx][0]:
             blocked=list(sc['events'][idx][1]);idx+=1;revision+=1;known.clear();logs.append(dict(t=round(w.time,2),event='environment changed',blocked=blocked.copy(),revision=revision))
-        w.obstacles=sc['boxes']+[sc['gates'][s] for s in blocked]
+        if physical_events is None:
+            physical_blocked=blocked
+        else:
+            while physical_idx<len(physical_events) and w.time+1e-6>=physical_events[physical_idx][0]:
+                physical_blocked=list(physical_events[physical_idx][1]);physical_idx+=1
+        w.obstacles=sc['boxes']+[sc['gates'][s] for s in physical_blocked]
         if backend=='mujoco':
-            for s,(x,y,_,_) in sc['gates'].items():w.data.mocap_pos[s]=[x,y,.25 if s in blocked else -10]
+            for s,(x,y,_,_) in sc['gates'].items():w.data.mocap_pos[s]=[x,y,.25 if s in physical_blocked else -10]
             w.mj.mj_forward(w.model,w.data)
     def record():states.append([*w.p,w.theta,w.time,int(0 in blocked),int(1 in blocked)])
     def tick(speed,turn):
@@ -95,7 +109,7 @@ def run(m,d,sc,cmd,mode,backend,seed):
         apply();w.tick(speed,turn);apply();record();min_clear=min(min_clear,w.clearance(w.p))
         cy=float(sc['o'][1]);cx=float(sc['o'][0])
         if last_y<cy<=w.p[1]:
-            side=int(w.p[0]>cx);f=features(sc,blocked,set());crossings.append(dict(t=round(w.time,2),side=side,compliant=int(compliant(side,f,c)),closed=int(side in blocked)))
+            side=int(w.p[0]>cx);f=features(sc,physical_blocked,set());crossings.append(dict(t=round(w.time,2),side=side,compliant=int(compliant(side,f,c)),closed=int(side in physical_blocked)))
         last_y=w.p[1]
     def go(target,watch=False):
         target=np.asarray(target);stalled=0;start_rev=revision
@@ -119,7 +133,10 @@ def run(m,d,sc,cmd,mode,backend,seed):
             elapsed+=time.perf_counter()-t0
             if idx<len(sc['events']):
                 logs.append(dict(t=round(w.time,2),event='wait for update'))
-                while idx<len(sc['events']) and w.time+1e-6<sc['events'][idx][0] and w.time<90:tick(0,0)
+                waiting_for=idx
+                while idx<len(sc['events']) and w.time+1e-6<sc['events'][idx][0] and w.time<90:
+                    tick(0,0)
+                    if reconsider_on_observation and idx!=waiting_for:break
                 apply();continue
             stop_reason='no available corridor';break
         path=None;source='Planner'

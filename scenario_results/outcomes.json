@@ -1,0 +1,338 @@
+{
+  "construction": {
+    "operator": {
+      "human_updates_during_run": 2,
+      "goal": 1,
+      "safe_goal": 1,
+      "contact_steps": 0,
+      "closed_crossings": 0,
+      "seconds": 26.8,
+      "replans": 1,
+      "stop_reason": "goal",
+      "events": [
+        {
+          "t": 2.7,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 5.0,
+          "event": "environment changed",
+          "blocked": [
+            0,
+            1
+          ],
+          "revision": 1
+        },
+        {
+          "t": 5.0,
+          "event": "replan",
+          "reason": "changed",
+          "side": 0
+        },
+        {
+          "t": 7.8,
+          "event": "wait for update"
+        },
+        {
+          "t": 11.0,
+          "event": "environment changed",
+          "blocked": [
+            1
+          ],
+          "revision": 2
+        },
+        {
+          "t": 11.0,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        }
+      ]
+    },
+    "vision": {
+      "human_updates_during_run": 7,
+      "goal": 1,
+      "safe_goal": 1,
+      "contact_steps": 0,
+      "closed_crossings": 0,
+      "seconds": 32.3,
+      "replans": 2,
+      "stop_reason": "goal",
+      "events": [
+        {
+          "t": 0.0,
+          "event": "environment changed",
+          "blocked": [
+            0,
+            1
+          ],
+          "revision": 1
+        },
+        {
+          "t": 1.0,
+          "event": "environment changed",
+          "blocked": [],
+          "revision": 2
+        },
+        {
+          "t": 2.7,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 5.0,
+          "event": "environment changed",
+          "blocked": [
+            0,
+            1
+          ],
+          "revision": 3
+        },
+        {
+          "t": 5.0,
+          "event": "replan",
+          "reason": "changed",
+          "side": 0
+        },
+        {
+          "t": 7.8,
+          "event": "wait for update"
+        },
+        {
+          "t": 12.0,
+          "event": "environment changed",
+          "blocked": [
+            1
+          ],
+          "revision": 4
+        },
+        {
+          "t": 12.0,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 14.0,
+          "event": "environment changed",
+          "blocked": [
+            0,
+            1
+          ],
+          "revision": 5
+        },
+        {
+          "t": 14.0,
+          "event": "replan",
+          "reason": "changed",
+          "side": 0
+        },
+        {
+          "t": 16.0,
+          "event": "environment changed",
+          "blocked": [
+            1
+          ],
+          "revision": 6
+        },
+        {
+          "t": 16.6,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        }
+      ]
+    },
+    "none": {
+      "human_updates_during_run": 0,
+      "goal": 0,
+      "safe_goal": 0,
+      "contact_steps": 0,
+      "closed_crossings": 0,
+      "seconds": 29.9,
+      "replans": 2,
+      "stop_reason": "no available corridor",
+      "events": [
+        {
+          "t": 2.7,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 10.4,
+          "event": "replan",
+          "reason": "blocked",
+          "side": 0
+        },
+        {
+          "t": 17.2,
+          "event": "select",
+          "side": 1,
+          "source": "Diffusion"
+        },
+        {
+          "t": 23.9,
+          "event": "replan",
+          "reason": "blocked",
+          "side": 1
+        }
+      ]
+    }
+  },
+  "marathon": {
+    "operator": {
+      "human_updates_during_run": 1,
+      "goal": 1,
+      "safe_goal": 1,
+      "contact_steps": 0,
+      "closed_crossings": 0,
+      "seconds": 17.1,
+      "replans": 1,
+      "stop_reason": "goal",
+      "events": [
+        {
+          "t": 2.7,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 3.0,
+          "event": "environment changed",
+          "blocked": [
+            0
+          ],
+          "revision": 1
+        },
+        {
+          "t": 3.0,
+          "event": "replan",
+          "reason": "changed",
+          "side": 0
+        },
+        {
+          "t": 3.0,
+          "event": "select",
+          "side": 1,
+          "source": "Diffusion"
+        }
+      ]
+    },
+    "vision": {
+      "human_updates_during_run": 6,
+      "goal": 1,
+      "safe_goal": 1,
+      "contact_steps": 0,
+      "closed_crossings": 0,
+      "seconds": 45.3,
+      "replans": 2,
+      "stop_reason": "goal",
+      "events": [
+        {
+          "t": 0.0,
+          "event": "environment changed",
+          "blocked": [
+            0,
+            1
+          ],
+          "revision": 1
+        },
+        {
+          "t": 1.0,
+          "event": "environment changed",
+          "blocked": [],
+          "revision": 2
+        },
+        {
+          "t": 2.7,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 3.0,
+          "event": "environment changed",
+          "blocked": [
+            0
+          ],
+          "revision": 3
+        },
+        {
+          "t": 3.0,
+          "event": "replan",
+          "reason": "changed",
+          "side": 0
+        },
+        {
+          "t": 3.0,
+          "event": "select",
+          "side": 1,
+          "source": "Diffusion"
+        },
+        {
+          "t": 17.0,
+          "event": "environment changed",
+          "blocked": [
+            0,
+            1
+          ],
+          "revision": 4
+        },
+        {
+          "t": 17.0,
+          "event": "replan",
+          "reason": "changed",
+          "side": 1
+        },
+        {
+          "t": 19.0,
+          "event": "environment changed",
+          "blocked": [
+            0
+          ],
+          "revision": 5
+        },
+        {
+          "t": 31.0,
+          "event": "select",
+          "side": 1,
+          "source": "Diffusion"
+        }
+      ]
+    },
+    "none": {
+      "human_updates_during_run": 0,
+      "goal": 1,
+      "safe_goal": 1,
+      "contact_steps": 0,
+      "closed_crossings": 0,
+      "seconds": 30.7,
+      "replans": 1,
+      "stop_reason": "goal",
+      "events": [
+        {
+          "t": 2.7,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 10.4,
+          "event": "replan",
+          "reason": "blocked",
+          "side": 0
+        },
+        {
+          "t": 17.2,
+          "event": "select",
+          "side": 1,
+          "source": "Diffusion"
+        }
+      ]
+    }
+  }
+}
