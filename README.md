@@ -48,6 +48,8 @@ python render_v10.py --out v10_results
 python render_v10.py --out v10_results --2d
 ```
 
+`v10.py`는 로컬(Windows/macOS 포함)에서 바로 실행된다. 다만 `render_v10.py`는 `MUJOCO_GL=egl`을 강제 설정하므로 EGL 헤드리스 렌더링을 지원하는 Linux/Colab GPU 런타임에서만 동작하며, 로컬 Windows 환경에서는 렌더링 단계가 실패할 수 있다. 3D 영상 재생은 Colab에서 수행한다.
+
 ## 5. Experimental results
 
 아래 수치는 저장된 실험 CSV와 결과 요약을 기준으로 한다. 서로 다른 실험의 성공률을 합산하지 않는다.

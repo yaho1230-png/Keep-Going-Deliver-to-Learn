@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np, torch
 from torch import nn
 import adaptive_delivery as a, delivery_demo as b, mobile_vla as v
+import v9
 ROOT=Path(__file__).resolve().parent
 COMMANDS=['shortest route','avoid crowd','avoid construction','avoid crowd and construction']
 MODES=['Geometry','Semantic','VLA','Hybrid']
@@ -50,8 +51,9 @@ def raster(f,ood):
             if ood:im[ch,3:3+n,x+3]=1
             else:im[ch,3,x:x+n]=1
     return im
-def cost(f,c):return f[:,0]+12*f[:,1]*c[0]+12*f[:,2]*c[1]+10000*f[:,3]
-def best(f,c):return 2 if np.all(f[:,3]) else int(np.argmin(cost(f,c)))
+# Frozen V9 scorer, reused (not re-derived) so V9/V10 cost semantics can't silently drift apart.
+cost=v9.cost
+best=v9.target
 def compliant(action,f,c):
     y=best(f,c)
     return action==y or (action<2 and y<2 and f[action,3]==0 and abs(cost(f,c)[action]-cost(f,c)[y])<1e-5)
@@ -72,6 +74,12 @@ def world(sc,backend):
     return w
 
 def run(m,d,sc,cmd,mode,backend,seed):
+    """Drive one (scene, command, policy) case to completion in MuJoCo/kinematic `w`.
+    Each attempt: pick a corridor (Geometry/Semantic cost, or VLA raster classifier), get a
+    path (planner expert or Diffusion waypoints via mobile_vla.sample, with Hybrid falling
+    back to the planner if no valid diffusion sample exists), follow it with `go()`, and on
+    failure remember the corridor (`known`) before retrying. Returns the full metrics/log dict
+    aggregated into benchmark.csv/summary.csv/events.json by `benchmark()`."""
     w=world(sc,backend);c=encode(cmd);blocked=[];known=set();revision=0;idx=0;logs=[];states=[];decisions=[];crossings=[];failed=[];n=0;fallback=0;learned_used=0;elapsed=0.;replans=0;done=False;stop_reason='';last_y=w.p[1];min_clear=10.
     def apply():
         nonlocal idx,blocked,revision
