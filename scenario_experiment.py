@@ -40,6 +40,11 @@ OUT.mkdir(exist_ok=True)
 CMD = "avoid crowd and construction"
 POLICY = "Hybrid"
 SEED = 82009
+DECAY_TAU = 10.0  # seconds before a self-discovered "blocked" belief is forgotten and re-checked
+# tau must exceed one decide-fail-retry cycle (~6.6s here) or the robot forgets a
+# just-failed side before ever trying the other one; swept 4/8/10/14/20 on both
+# scenarios (kinematic) -- tau=4 breaks marathon (infinite same-side retry loop,
+# goal=0), tau>=8 fixes construction (goal 0->1) without breaking marathon.
 
 
 def make_vision_observations(ground_truth, final_time=32.0, hz=1.0, flicker_at=()):
@@ -65,16 +70,18 @@ def run_scenario(name, physical_events, vision_obs):
     states = {}
 
     variants = {
-        "operator": list(physical_events),
-        "vision": corridor_events(vision_obs, confirmations=2, max_gap=2),
-        "none": [],
+        "operator": (list(physical_events), None),
+        "vision": (corridor_events(vision_obs, confirmations=2, max_gap=2), None),
+        "none": ([], None),
+        "none_decay": ([], DECAY_TAU),
     }
-    for feed, events in variants.items():
+    for feed, (events, tau) in variants.items():
         sc = dict(scene)
         sc["events"] = events
         r = v10.run(
             *models, sc, CMD, POLICY, "mujoco", SEED,
             reconsider_on_observation=True, physical_events=physical_events,
+            memory_tau=tau,
         )
         outcomes[feed] = {
             "human_updates_during_run": len(events),

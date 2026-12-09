@@ -181,6 +181,48 @@
           "side": 1
         }
       ]
+    },
+    "none_decay": {
+      "human_updates_during_run": 0,
+      "goal": 1,
+      "safe_goal": 1,
+      "contact_steps": 0,
+      "closed_crossings": 0,
+      "seconds": 44.8,
+      "replans": 2,
+      "stop_reason": "goal",
+      "events": [
+        {
+          "t": 2.7,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 10.4,
+          "event": "replan",
+          "reason": "blocked",
+          "side": 0
+        },
+        {
+          "t": 17.2,
+          "event": "select",
+          "side": 1,
+          "source": "Diffusion"
+        },
+        {
+          "t": 23.9,
+          "event": "replan",
+          "reason": "blocked",
+          "side": 1
+        },
+        {
+          "t": 29.9,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        }
+      ]
     }
   },
   "marathon": {
@@ -305,6 +347,36 @@
       ]
     },
     "none": {
+      "human_updates_during_run": 0,
+      "goal": 1,
+      "safe_goal": 1,
+      "contact_steps": 0,
+      "closed_crossings": 0,
+      "seconds": 30.7,
+      "replans": 1,
+      "stop_reason": "goal",
+      "events": [
+        {
+          "t": 2.7,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 10.4,
+          "event": "replan",
+          "reason": "blocked",
+          "side": 0
+        },
+        {
+          "t": 17.2,
+          "event": "select",
+          "side": 1,
+          "source": "Diffusion"
+        }
+      ]
+    },
+    "none_decay": {
       "human_updates_during_run": 0,
       "goal": 1,
       "safe_goal": 1,

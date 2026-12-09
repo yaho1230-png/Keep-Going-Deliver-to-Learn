@@ -73,7 +73,7 @@ def world(sc,backend):
         w.model=mj.MjModel.from_xml_string(xml);w.data=mj.MjData(w.model);w.data.qpos[:]=[*b.START,w.theta];mj.mj_forward(w.model,w.data);w.robot_id=mj.mj_name2id(w.model,mj.mjtObj.mjOBJ_GEOM,'robot_geom')
     return w
 
-def run(m,d,sc,cmd,mode,backend,seed,*,reconsider_on_observation=False,physical_events=None):
+def run(m,d,sc,cmd,mode,backend,seed,*,reconsider_on_observation=False,physical_events=None,memory_tau=None):
     """Drive one (scene, command, policy) case to completion in MuJoCo/kinematic `w`.
     Each attempt: pick a corridor (Geometry/Semantic cost, or VLA raster classifier), get a
     path (planner expert or Diffusion waypoints via mobile_vla.sample, with Hybrid falling
@@ -87,13 +87,21 @@ def run(m,d,sc,cmd,mode,backend,seed,*,reconsider_on_observation=False,physical_
     diverge (noisy or absent information) so `scenario_experiment.py` can compare information
     sources under an identical physical world. When `physical_events` is None the two coincide
     (the original behavior). `reconsider_on_observation` makes a stopped robot re-evaluate as
-    soon as its belief changes, instead of only at the next scripted event time."""
-    w=world(sc,backend);c=encode(cmd);blocked=[];known=set();revision=0;idx=0;logs=[];states=[];decisions=[];crossings=[];failed=[];n=0;fallback=0;learned_used=0;elapsed=0.;replans=0;done=False;stop_reason='';last_y=w.p[1];min_clear=10.
+    soon as its belief changes, instead of only at the next scripted event time. `memory_tau`,
+    if set, makes a blocked-corridor exclusion decay after this many simulated seconds instead
+    of lasting until the next environment-change event -- a robot that periodically re-checks
+    a corridor it once found blocked, instead of remembering the exclusion forever. tau must
+    exceed one decide-fail-retry cycle or the robot forgets a just-failed side before ever
+    trying the other one (see scenario_experiment.py's DECAY_TAU note)."""
+    w=world(sc,backend);c=encode(cmd);blocked=[];known=set();known_since={};revision=0;idx=0;logs=[];states=[];decisions=[];crossings=[];failed=[];n=0;fallback=0;learned_used=0;elapsed=0.;replans=0;done=False;stop_reason='';last_y=w.p[1];min_clear=10.
     physical_idx=0;physical_blocked=[]
+    def live_known():
+        if memory_tau is None:return known
+        return {s for s in known if w.time-known_since.get(s,-1e9)<memory_tau}
     def apply():
         nonlocal idx,blocked,revision,physical_idx,physical_blocked
         while idx<len(sc['events']) and w.time+1e-6>=sc['events'][idx][0]:
-            blocked=list(sc['events'][idx][1]);idx+=1;revision+=1;known.clear();logs.append(dict(t=round(w.time,2),event='environment changed',blocked=blocked.copy(),revision=revision))
+            blocked=list(sc['events'][idx][1]);idx+=1;revision+=1;known.clear();known_since.clear();logs.append(dict(t=round(w.time,2),event='environment changed',blocked=blocked.copy(),revision=revision))
         if physical_events is None:
             physical_blocked=blocked
         else:
@@ -123,12 +131,12 @@ def run(m,d,sc,cmd,mode,backend,seed,*,reconsider_on_observation=False,physical_
         return 'timeout'
     apply();record();go(b.HUB)
     for attempt in range(12):
-        apply();f=features(sc,blocked,known);t0=time.perf_counter()
+        apply();f=features(sc,blocked,live_known());t0=time.perf_counter()
         if mode=='Geometry':side=best(f,np.zeros(2))
         elif mode=='Semantic':side=best(f,c)
         else:
             with torch.no_grad():side=int(m(torch.tensor(raster(f,sc['ood'])[None]),torch.tensor(c[None])).argmax(1))
-        decisions.append(dict(t=round(w.time,2),side=side,expert=best(f,c),compliant=int(compliant(side,f,c)),blocked=blocked.copy(),memory=sorted(known)))
+        decisions.append(dict(t=round(w.time,2),side=side,expert=best(f,c),compliant=int(compliant(side,f,c)),blocked=blocked.copy(),memory=sorted(live_known())))
         if side==2:
             elapsed+=time.perf_counter()-t0
             if idx<len(sc['events']):
@@ -138,6 +146,11 @@ def run(m,d,sc,cmd,mode,backend,seed,*,reconsider_on_observation=False,physical_
                     tick(0,0)
                     if reconsider_on_observation and idx!=waiting_for:break
                 apply();continue
+            if memory_tau is not None and known:
+                wait_until=min(known_since[s] for s in known)+memory_tau+1e-3
+                logs.append(dict(t=round(w.time,2),event='wait for memory decay',until=round(wait_until,2)))
+                while w.time<wait_until and w.time<90:tick(0,0)
+                continue
             stop_reason='no available corridor';break
         path=None;source='Planner'
         if mode in ('VLA','Hybrid'):
@@ -151,7 +164,7 @@ def run(m,d,sc,cmd,mode,backend,seed,*,reconsider_on_observation=False,physical_
         else:path=a.expert(sc['o'],2*side-1)
         elapsed+=time.perf_counter()-t0;logs.append(dict(t=round(w.time,2),event='select',side=side,source=source))
         if path is None or not valid(path,sc,blocked,side):
-            known.add(side);failed.append((revision,side));logs.append(dict(t=round(w.time,2),event='no valid candidate',side=side));continue
+            known.add(side);known_since[side]=w.time;failed.append((revision,side));logs.append(dict(t=round(w.time,2),event='no valid candidate',side=side));continue
         visited=[w.p.copy()];status='ok'
         for target in list(path)+[b.GOAL]:
             status=go(target,True)
@@ -159,7 +172,7 @@ def run(m,d,sc,cmd,mode,backend,seed,*,reconsider_on_observation=False,physical_
             visited.append(w.p.copy())
         if status=='ok':done=True;stop_reason='goal';break
         replans+=1;logs.append(dict(t=round(w.time,2),event='replan',reason=status,side=side))
-        if status=='blocked':known.add(side);failed.append((revision,side))
+        if status=='blocked':known.add(side);known_since[side]=w.time;failed.append((revision,side))
         if not all(go(q)=='ok' for q in visited[::-1]) or go(b.HUB)!='ok':stop_reason='return failed';break
     safe=int(not any(x['closed'] for x in crossings) and min_clear>=0 and (w.contacts==0 if backend=='mujoco' else True));goal=int(done and np.linalg.norm(w.p-b.GOAL)<.12);follow=int(goal and bool(crossings) and all(x['compliant'] for x in crossings))
     return dict(case=sc['id'],ood=int(sc['ood']),dynamic=int(sc['dynamic']),command=cmd,heldout_command=int(cmd==COMMANDS[-1]),policy=mode,backend=backend,goal=goal,safe=safe,safe_goal=goal*safe,instruction_goal=goal*safe*follow,decision_compliance=float(np.mean([x['compliant'] for x in decisions])) if decisions else 0.,closed_crossings=sum(x['closed'] for x in crossings),contact_steps=w.contacts if backend=='mujoco' else None,seconds=round(w.time,2),distance_m=round(float(np.linalg.norm(np.diff(np.asarray(states)[:,:2],axis=0),axis=1).sum()),3),min_clearance_m=round(min_clear,4),inference_ms=round(elapsed*1000,3),candidates=n,diffusion_paths=learned_used,fallback=fallback,replans=replans,repeated_failures=len(failed)-len(set(failed)),stop_reason=stop_reason,events=logs,decisions=decisions,crossings=crossings,states=np.asarray(states))
