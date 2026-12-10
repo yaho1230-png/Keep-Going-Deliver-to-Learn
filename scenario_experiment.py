@@ -19,6 +19,10 @@ updated from, holding the physical world (ground truth) identical:
                reopening only after repeated consistent observations, and
                distrusts (closes) a lane if observations go stale. Zero human
                labor per event.
+  vision_sticky - same noisy feed, but a lane the robot is already committed
+               to and making progress on needs the same repeated confirmation
+               to be distrusted as a reopening does, instead of a single
+               misread being enough to abandon an already-working plan.
   none       - the robot is never told anything changed (negative control):
                it only discovers a closure by physically stalling against it.
 
@@ -31,7 +35,7 @@ from pathlib import Path
 import numpy as np
 
 import v10
-from video_state_replay import corridor_events
+from video_state_replay import corridor_events, corridor_events_committed
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "scenario_results"
@@ -63,7 +67,7 @@ def make_vision_observations(ground_truth, final_time=32.0, hz=1.0, flicker_at=(
     return rows
 
 
-def run_scenario(name, physical_events, vision_obs):
+def run_scenario(name, physical_events, vision_obs, committed_lane):
     scene = v10.scene(9)
     models = v10.load()
     outcomes = {}
@@ -72,6 +76,7 @@ def run_scenario(name, physical_events, vision_obs):
     variants = {
         "operator": (list(physical_events), None),
         "vision": (corridor_events(vision_obs, confirmations=2, max_gap=2), None),
+        "vision_sticky": (corridor_events_committed(vision_obs, committed_lane), None),
         "none": ([], None),
         "none_decay": ([], DECAY_TAU),
     }
@@ -109,7 +114,10 @@ def main():
     construction_vision = make_vision_observations(
         construction_gt, final_time=80, flicker_at={14.0}  # one spurious misread near reopen
     )
-    out, st = run_scenario("construction", construction_gt, construction_vision)
+    # The robot settles on lane 0 (left) for the whole construction episode
+    # (confirmed via the event log: every "select" is side=0); "vision_sticky"
+    # requires 2 confirmations before distrusting that lane specifically.
+    out, st = run_scenario("construction", construction_gt, construction_vision, committed_lane=0)
     all_outcomes["construction"] = out
     all_states.update(st)
 
@@ -119,7 +127,9 @@ def main():
     marathon_vision = make_vision_observations(
         marathon_gt, final_time=80, flicker_at={17.0}
     )
-    out, st = run_scenario("marathon", marathon_gt, marathon_vision)
+    # The robot settles on lane 1 (right, the signed detour) for the whole
+    # marathon episode once it replans at t=3.0.
+    out, st = run_scenario("marathon", marathon_gt, marathon_vision, committed_lane=1)
     all_outcomes["marathon"] = out
     all_states.update(st)
 

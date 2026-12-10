@@ -58,6 +58,59 @@ def corridor_events(observations, confirmations, max_gap):
     return events
 
 
+def corridor_events_committed(observations, committed_lane, open_confirmations=2,
+                               committed_close_confirmations=2, other_close_confirmations=1,
+                               max_gap=2):
+    """Like `corridor_events`, but asymmetric about which lane the robot is
+    currently relying on: a lane NOT currently in use closes on a single
+    'blocked' read (fast to avoid), same as before, but the lane the robot is
+    ALREADY committed to and making progress on requires the same repeated
+    confirmation as a reopening before the robot distrusts it -- so a single
+    noisy misread doesn't throw away an already-working plan. `committed_lane`
+    is fixed for the whole replay (the lane the robot ends up relying on for
+    the episode); this is a simplification that holds for the two fixed
+    scenarios it was validated against, not a general online policy."""
+    close_conf = {committed_lane: committed_close_confirmations,
+                  1 - committed_lane: other_close_confirmations}
+    received = [(row["t"], 0, i) for i, row in enumerate(observations)]
+    expired = [(row["t"] + max_gap, 1, i) for i, row in enumerate(observations)]
+    events = [(0.0, [0, 1])]
+    open_counts = [0, 0]
+    close_counts = [0, 0]
+    believed_blocked = [True, True]
+    latest = -1
+    for time, expire, index in merge(received, expired):
+        if time >= 90:
+            break
+        if expire:
+            if index != latest:
+                continue
+            open_counts = [0, 0]
+            close_counts = [0, 0]
+        else:
+            latest = index
+            row = observations[index]
+            for lane, name in enumerate(LANES):
+                if row[name] == "open":
+                    open_counts[lane] += 1
+                    close_counts[lane] = 0
+                elif row[name] == "blocked":
+                    close_counts[lane] += 1
+                    open_counts[lane] = 0
+                else:
+                    open_counts[lane] = 0
+                    close_counts[lane] = 0
+        for lane in range(2):
+            if open_counts[lane] >= open_confirmations:
+                believed_blocked[lane] = False
+            elif close_counts[lane] >= close_conf[lane]:
+                believed_blocked[lane] = True
+        blocked = [lane for lane in range(2) if believed_blocked[lane]]
+        if blocked != events[-1][1]:
+            events.append((time, blocked))
+    return events
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("observations", type=Path)

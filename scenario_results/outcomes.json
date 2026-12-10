@@ -146,6 +146,80 @@
         }
       ]
     },
+    "vision_sticky": {
+      "human_updates_during_run": 5,
+      "goal": 1,
+      "safe_goal": 1,
+      "contact_steps": 0,
+      "closed_crossings": 0,
+      "seconds": 27.8,
+      "replans": 1,
+      "stop_reason": "goal",
+      "events": [
+        {
+          "t": 0.0,
+          "event": "environment changed",
+          "blocked": [
+            0,
+            1
+          ],
+          "revision": 1
+        },
+        {
+          "t": 1.0,
+          "event": "environment changed",
+          "blocked": [],
+          "revision": 2
+        },
+        {
+          "t": 2.7,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 5.0,
+          "event": "environment changed",
+          "blocked": [
+            1
+          ],
+          "revision": 3
+        },
+        {
+          "t": 5.0,
+          "event": "replan",
+          "reason": "changed",
+          "side": 0
+        },
+        {
+          "t": 6.0,
+          "event": "environment changed",
+          "blocked": [
+            0,
+            1
+          ],
+          "revision": 4
+        },
+        {
+          "t": 7.8,
+          "event": "wait for update"
+        },
+        {
+          "t": 12.0,
+          "event": "environment changed",
+          "blocked": [
+            1
+          ],
+          "revision": 5
+        },
+        {
+          "t": 12.0,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        }
+      ]
+    },
     "none": {
       "human_updates_during_run": 0,
       "goal": 0,
@@ -340,6 +414,59 @@
         },
         {
           "t": 31.0,
+          "event": "select",
+          "side": 1,
+          "source": "Diffusion"
+        }
+      ]
+    },
+    "vision_sticky": {
+      "human_updates_during_run": 3,
+      "goal": 1,
+      "safe_goal": 1,
+      "contact_steps": 0,
+      "closed_crossings": 0,
+      "seconds": 17.1,
+      "replans": 1,
+      "stop_reason": "goal",
+      "events": [
+        {
+          "t": 0.0,
+          "event": "environment changed",
+          "blocked": [
+            0,
+            1
+          ],
+          "revision": 1
+        },
+        {
+          "t": 1.0,
+          "event": "environment changed",
+          "blocked": [],
+          "revision": 2
+        },
+        {
+          "t": 2.7,
+          "event": "select",
+          "side": 0,
+          "source": "Diffusion"
+        },
+        {
+          "t": 3.0,
+          "event": "environment changed",
+          "blocked": [
+            0
+          ],
+          "revision": 3
+        },
+        {
+          "t": 3.0,
+          "event": "replan",
+          "reason": "changed",
+          "side": 0
+        },
+        {
+          "t": 3.0,
           "event": "select",
           "side": 1,
           "source": "Diffusion"
