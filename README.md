@@ -99,8 +99,8 @@ flowchart TD
 
 ## 5. Reproduce in Google Colab
 
-1. [Google Colab에서 V10 열기](https://colab.research.google.com/github/yaho1230-png/Keep-Going-Deliver-to-Learn/blob/main/V10_Colab.ipynb)를 선택한다.
-2. 수동으로 열려면 [V10_Colab.ipynb](V10_Colab.ipynb)를 내려받아 Colab에 업로드한다.
+1. [Google Colab에서 열기](https://colab.research.google.com/github/yaho1230-png/Keep-Going-Deliver-to-Learn/blob/main/Colab.ipynb)를 선택한다.
+2. 수동으로 열려면 [Colab.ipynb](Colab.ipynb)를 내려받아 Colab에 업로드한다.
 3. 런타임 유형을 T4 GPU로 변경한 후 런타임 → 모두 실행을 선택한다.
 4. 설치 셀은 MuJoCo 3.2 이상 4 미만 및 영상 관련 패키지를 설치한다. 소스와 자체 학습 가중치는 노트북에 내장돼 있으며 재학습이 필요 없다. 모델 추론은 CPU, GPU는 EGL 3D 렌더링에 사용한다.
 5. Benchmark 160회에서 `backend=mujoco`인지 확인하고, 3D 비교 영상을 재생한다.
@@ -198,7 +198,7 @@ Hybrid: 미학습 복합 조건 10/10, 새 장애물 환경 16/16, Diffusion 후
 저장소 최상위에 아래 파일이 있다.
 
 - **핵심 실험(3절)**: [scenario_experiment.py](scenario_experiment.py), [scenario_sweep.py](scenario_sweep.py), [render_scenarios.py](render_scenarios.py), [video_state_replay.py](video_state_replay.py), [결과/영상](scenario_results/)
-- [V10 Colab 노트북](V10_Colab.ipynb)
+- [Colab 노트북](Colab.ipynb)
 - [V10 Python 소스](v10.py), [3D 렌더러](render_v10.py), [통로 선택 가중치](route_weights.pt), [Diffusion 가중치](vla.pt)
 - [V4 결과](v4_benchmark.csv), [V8 결과](v8_dynamic_benchmark.csv), [V9 결과](v9_benchmark.csv)
 - [V10 결과](benchmark.csv), [상태 기록](states.npz), 3D 데모 영상 3개(7절)
